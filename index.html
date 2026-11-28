@@ -2,430 +2,539 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Descubre Porfirio's, un concepto de cocina mexicana contemporánea, gastronomía, tradición y cultura.">
-
-    <meta name="keywords" content="Porfirios, restaurante, comida mexicana, gastronomía, México">
-
-    <title>Porfirio's | Cocina Mexicana Contemporánea</title>
-
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Tipografías -->
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-    <style>
-
-        :root {
-            --verde: #14291f;
-            --verde-claro: #213d2e;
-            --marfil: #f3ecdc;
-            --dorado: #b08d4a;
-            --texto: #292923;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 85px;
-        }
-
-        body {
-            margin: 0;
-            background: var(--marfil);
-            color: var(--texto);
-            font-family: "Jost", sans-serif;
-            line-height: 1.7;
-        }
-
-        h1, h2, h3, h4 {
-            font-family: "Cormorant Garamond", Georgia, serif;
-        }
-
-        h2 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-        }
-
-        section {
-            padding: 90px 0;
-        }
-
-        /* Barra de navegación */
-
-        .navbar {
-            background: rgba(20, 41, 31, 0.97);
-            border-bottom: 1px solid var(--dorado);
-            padding: 15px 0;
-        }
-
-        .navbar-brand {
-            font-family: "Cormorant Garamond", serif;
-            font-size: 32px;
-            letter-spacing: 4px;
-            color: var(--marfil) !important;
-        }
-
-        .nav-link {
-            color: var(--marfil) !important;
-            margin: 0 8px;
-            transition: 0.3s;
-        }
-
-        .nav-link:hover {
-            color: var(--dorado) !important;
-        }
-
-        /* Portada */
-
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: white;
-
-            background:
-                linear-gradient(
-                    rgba(10, 25, 17, 0.45),
-                    rgba(10, 25, 17, 0.85)
-                ),
-                url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&auto=format&fit=crop");
-
-            background-size: cover;
-            background-position: center;
-        }
-
-        .hero h1 {
-            font-size: clamp(65px, 13vw, 150px);
-            font-style: italic;
-            letter-spacing: 5px;
-            animation: aparecer 1.5s ease;
-        }
-
-        .hero p {
-            font-size: 23px;
-            font-weight: 300;
-        }
-
-        .subtitulo {
-            color: var(--dorado);
-            text-transform: uppercase;
-            letter-spacing: 5px;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .ornamento {
-            color: var(--dorado);
-            font-size: 25px;
-            margin: 15px 0;
-        }
-
-        /* Botones */
-
-        .btn-dorado {
-            background: var(--dorado);
-            color: var(--verde);
-            border: 1px solid var(--dorado);
-            padding: 13px 30px;
-            border-radius: 0;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 12px;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-
-        .btn-dorado:hover {
-            background: #d4b779;
-            color: var(--verde);
-            transform: translateY(-3px);
-        }
-
-        /* Nosotros */
-
-        .foto-nosotros {
-            width: 100%;
-            height: 480px;
-            object-fit: cover;
-            border: 5px solid var(--marfil);
-            outline: 1px solid var(--dorado);
-        }
-
-        .fondo-verde {
-            background: var(--verde);
-            color: var(--marfil);
-        }
-
-        /* Menú */
-
-        .nav-pills .nav-link {
-            border: 1px solid var(--dorado);
-            border-radius: 0;
-            padding: 10px 22px;
-            margin: 5px;
-        }
-
-        .nav-pills .nav-link.active {
-            background: var(--dorado);
-            color: var(--verde) !important;
-        }
-
-        .platillo {
-            background: var(--verde-claro);
-            border: 1px solid #b08d4a55;
-            color: var(--marfil);
-            border-radius: 0;
-            overflow: hidden;
-            height: 100%;
-            transition: 0.4s;
-        }
-
-        .platillo:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 25px #0004;
-        }
-
-        .platillo img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            transition: 0.5s;
-        }
-
-        .platillo:hover img {
-            transform: scale(1.05);
-        }
-
-        .platillo .card-body {
-            padding: 25px;
-        }
-
-        .platillo h3 {
-            font-size: 32px;
-        }
-
-        .platillo p {
-            color: #ddd5c4;
-        }
-
-        /* Carrusel */
-
-        .carousel-item img {
-            height: 550px;
-            object-fit: cover;
-            filter: brightness(0.8);
-        }
-
-        .carousel-caption {
-            background: rgba(20, 41, 31, 0.75);
-            padding: 20px;
-        }
-
-        .carousel-caption h3 {
-            font-size: 35px;
-        }
-
-        /* Experiencia */
-
-        .experiencia {
-            border: 1px solid var(--dorado);
-            padding: 35px 25px;
-            height: 100%;
-            transition: 0.3s;
-        }
-
-        .experiencia:hover {
-            background: var(--verde-claro);
-        }
-
-        .numero {
-            font-family: "Cormorant Garamond", serif;
-            font-size: 55px;
-            color: var(--dorado);
-        }
-
-        /* Sucursales */
-
-        .sucursal {
-            padding: 30px;
-            border: 1px solid var(--dorado);
-            height: 100%;
-            transition: 0.3s;
-        }
-
-        .sucursal:hover {
-            background: #e5d8bd;
-        }
-
-        .sucursal h3 {
-            font-size: 32px;
-        }
-
-        /* Formulario */
-
-        .formulario {
-            max-width: 850px;
-            margin: auto;
-            padding: 40px;
-            border: 1px solid var(--dorado);
-            background: var(--verde-claro);
-        }
-
-        .form-control,
-        .form-select {
-            border-radius: 0;
-            border: 1px solid var(--dorado);
-            padding: 12px;
-        }
-
-        .form-control:focus,
-        .form-select:focus {
-            border-color: var(--dorado);
-            box-shadow: 0 0 0 3px #b08d4a44;
-        }
-
-        /* Preguntas frecuentes */
-
-        .accordion-item {
-            background: transparent;
-            border: 1px solid var(--dorado);
-        }
-
-        .accordion-button {
-            background: var(--marfil);
-            color: var(--verde);
-        }
-
-        .accordion-button:not(.collapsed) {
-            background: var(--verde);
-            color: var(--marfil);
-        }
-
-        .accordion-button:focus {
-            box-shadow: none;
-        }
-
-        /* Footer */
-
-        footer {
-            background: #0d1d15;
-            color: var(--marfil);
-            padding: 55px 20px;
-            text-align: center;
-            border-top: 1px solid var(--dorado);
-        }
-
-        footer a {
-            color: var(--dorado);
-            text-decoration: none;
-        }
-
-        footer h2 {
-            letter-spacing: 5px;
-        }
-
-        /* Animaciones */
-
-        @keyframes aparecer {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .revelar {
-            opacity: 0;
-            transform: translateY(35px);
-            transition: opacity 0.8s, transform 0.8s;
-        }
-
-        .revelar.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        #volverArriba {
-            position: fixed;
-            right: 20px;
-            bottom: 20px;
-            z-index: 1000;
-            width: 45px;
-            height: 45px;
-            border: none;
-            background: var(--dorado);
-            color: var(--verde);
-            display: none;
-            font-size: 22px;
-        }
-
-        /* Diseño responsivo */
-
-        @media (max-width: 768px) {
-
-            section {
-                padding: 60px 0;
-            }
-
-            .hero p {
-                font-size: 18px;
-            }
-
-            .foto-nosotros {
-                height: 320px;
-            }
-
-            .carousel-item img {
-                height: 330px;
-            }
-
-            .formulario {
-                padding: 22px;
-            }
-
-            .subtitulo {
-                letter-spacing: 3px;
-            }
-
-            .platillo img {
-                height: 230px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            .revelar {
-                opacity: 1;
-                transform: none;
-                transition: none;
-            }
-
-            .hero h1 {
-                animation: none;
-            }
-        }
-
-    </style>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Porfirio's, cocina mexicana contemporánea, tradición y elegancia.">
+<meta name="keywords" content="Porfirios, restaurante, gastronomía, México">
+
+<title>Porfirio's | Cocina Mexicana Contemporánea</title>
+
+<!-- LOGOTIPO DE LA PESTAÑA -->
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='24' fill='%23171916'/%3E%3Crect x='13' y='13' width='174' height='174' rx='16' fill='none' stroke='%23968365' stroke-width='2'/%3E%3Ctext x='100' y='151' fill='%23eae5da' font-family='Georgia,serif' font-size='150' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+
+<!-- BOOTSTRAP -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- TIPOGRAFÍAS -->
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --negro: #171916;
+    --olivo: #292d26;
+    --marfil: #f0ece3;
+    --bronce: #968365;
+    --madera: #44332d;
+    --texto: #292923;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    background: var(--marfil);
+    color: var(--texto);
+    font-family: "Jost", sans-serif;
+    font-weight: 400;
+    line-height: 1.9;
+}
+
+h1, h2, h3, h4 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 400;
+}
+
+h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+section {
+    padding: 100px 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+::selection {
+    background: var(--bronce);
+    color: white;
+}
+
+/* NAVEGACIÓN */
+
+.navbar {
+    background: #171916f5;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #96836544;
+    padding: 18px 0;
+}
+
+.navbar-brand {
+    font-family: "Cormorant Garamond", serif;
+    color: var(--marfil) !important;
+    font-size: 30px;
+    letter-spacing: 5px;
+}
+
+.navbar .nav-link {
+    color: var(--marfil) !important;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 10px;
+}
+
+.navbar .nav-link:hover {
+    color: #c5b59a !important;
+}
+
+.offcanvas {
+    background: var(--negro);
+    color: var(--marfil);
+}
+
+.offcanvas .nav-link {
+    color: var(--marfil);
+    padding: 16px 0;
+    border-bottom: 1px solid #96836544;
+    letter-spacing: 2px;
+}
+
+/* PORTADA */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--marfil);
+    padding: 110px 20px 50px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(17,19,15,.78),
+            rgba(17,19,15,.45)
+        ),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&auto=format&fit=crop");
+
+    background-position: center;
+    background-size: cover;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 11vw, 140px);
+    letter-spacing: 6px;
+    animation: aparecer 1.5s ease;
+}
+
+.hero p {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 28px;
+    font-style: italic;
+    color: #e2dbce;
+}
+
+.subtitulo {
+    color: #78674e;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.hero .subtitulo,
+.fondo-oscuro .subtitulo {
+    color: #b9a98d;
+}
+
+.linea {
+    width: 65px;
+    height: 1px;
+    background: var(--bronce);
+    margin: 28px auto;
+}
+
+/* BOTONES */
+
+.btn-bronce {
+    display: inline-block;
+    background: transparent;
+    color: var(--texto);
+    border: 1px solid var(--bronce);
+    border-radius: 0;
+    padding: 15px 28px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: .35s;
+    text-decoration: none;
+}
+
+.hero .btn-bronce,
+.navbar .btn-bronce,
+.fondo-oscuro .btn-bronce {
+    color: var(--marfil);
+}
+
+.btn-bronce:hover {
+    background: var(--bronce);
+    color: var(--negro);
+}
+
+/* NOSOTROS */
+
+.foto-nosotros {
+    width: 100%;
+    height: 530px;
+    object-fit: cover;
+    filter: saturate(.65);
+}
+
+.fondo-oscuro {
+    background: var(--olivo);
+    color: var(--marfil);
+}
+
+/* MENÚ */
+
+.nav-pills .nav-link {
+    background: transparent;
+    color: #d1c9ba;
+    border-radius: 0;
+    border-bottom: 1px solid transparent;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 12px 20px;
+}
+
+.nav-pills .nav-link.active {
+    background: transparent;
+    color: #d1c1a5;
+    border-bottom: 1px solid var(--bronce);
+}
+
+.platillo {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #96836555;
+    border-radius: 0;
+    color: var(--marfil);
+    height: 100%;
+    overflow: hidden;
+}
+
+.platillo img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    filter: saturate(.65) brightness(.88);
+    transition: .6s;
+}
+
+.platillo:hover img {
+    filter: saturate(.9) brightness(1);
+    transform: scale(1.025);
+}
+
+.platillo .card-body {
+    padding: 25px 5px;
+}
+
+.platillo h3 {
+    font-size: 32px;
+}
+
+.platillo p {
+    color: #c4bfb3;
+    font-size: 14px;
+}
+
+/* GALERÍA */
+
+.carousel-item img {
+    height: 580px;
+    object-fit: cover;
+    filter: saturate(.65) brightness(.7);
+}
+
+.carousel-caption {
+    bottom: 35px;
+    text-shadow: 0 2px 15px #000;
+}
+
+.carousel-caption h3 {
+    font-size: 42px;
+}
+
+/* EXPERIENCIA */
+
+.experiencia {
+    border-top: 1px solid #96836566;
+    padding: 35px 20px;
+    height: 100%;
+}
+
+.numero {
+    font-family: "Cormorant Garamond", serif;
+    color: #b9a98d;
+    font-size: 50px;
+}
+
+/* SUCURSALES */
+
+.sucursal {
+    border-top: 1px solid var(--bronce);
+    padding: 30px 10px;
+    height: 100%;
+}
+
+.sucursal h3 {
+    font-size: 38px;
+}
+
+/* FORMULARIO */
+
+.formulario {
+    max-width: 850px;
+    margin: auto;
+    background: #22251f;
+    border: 1px solid #96836555;
+    padding: 45px;
+}
+
+.form-label {
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.form-control,
+.form-select {
+    background: var(--marfil);
+    border: 1px solid #96836566;
+    border-radius: 0;
+    color: var(--texto);
+    padding: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: var(--marfil);
+    border-color: var(--bronce);
+    box-shadow: none;
+}
+
+.form-check-input:checked {
+    background-color: var(--bronce);
+    border-color: var(--bronce);
+}
+
+/* MODAL */
+
+.modal-content {
+    background: var(--marfil);
+    color: var(--texto);
+    border: 1px solid var(--bronce);
+    border-radius: 0;
+}
+
+/* PREGUNTAS FRECUENTES */
+
+.accordion-item {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #96836555;
+    border-radius: 0 !important;
+}
+
+.accordion-button {
+    background: transparent;
+    color: var(--texto);
+    padding: 25px 0;
+}
+
+.accordion-button:not(.collapsed) {
+    background: transparent;
+    color: #78674e;
+    box-shadow: none;
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background: var(--negro);
+    color: #c7c1b5;
+    text-align: center;
+    padding: 80px 20px;
+    border-top: 1px solid #96836544;
+}
+
+footer h2 {
+    font-size: 42px;
+    letter-spacing: 7px;
+}
+
+footer a {
+    color: #b9a98d;
+    text-decoration: none;
+}
+
+.monograma {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 70px;
+    height: 70px;
+    border: 1px solid var(--bronce);
+    color: var(--marfil);
+    font-family: Georgia, serif;
+    font-size: 48px;
+    margin-bottom: 25px;
+}
+
+/* ANIMACIONES */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.revelar {
+    opacity: 1;
+}
+
+.js-activo .revelar {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 1s, transform 1s;
+}
+
+.js-activo .revelar.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#volverArriba {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    width: 45px;
+    height: 45px;
+    background: var(--olivo);
+    color: var(--marfil);
+    border: 1px solid var(--bronce);
+    display: none;
+    cursor: pointer;
+}
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--negro);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--bronce);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    section {
+        padding: 65px 0;
+    }
+
+    .hero h1 {
+        letter-spacing: 2px;
+    }
+
+    .hero p {
+        font-size: 22px;
+    }
+
+    .navbar-brand {
+        font-size: 24px;
+        letter-spacing: 3px;
+    }
+
+    .foto-nosotros {
+        height: 350px;
+    }
+
+    .carousel-item img {
+        height: 350px;
+    }
+
+    .carousel-caption h3 {
+        font-size: 28px;
+    }
+
+    .formulario {
+        padding: 22px;
+    }
+
+    .platillo img {
+        height: 260px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .hero h1 {
+        animation: none;
+    }
+
+    .js-activo .revelar {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+}
+
+</style>
+
 </head>
 
 <body>
 
-<!-- NAVEGACIÓN -->
+<!-- BARRA DE NAVEGACIÓN -->
 
 <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
 
@@ -439,7 +548,7 @@
                 type="button"
                 data-bs-toggle="offcanvas"
                 data-bs-target="#menuLateral"
-                aria-label="Abrir navegación">
+                aria-label="Abrir menú">
 
             <span class="navbar-toggler-icon"></span>
 
@@ -454,11 +563,11 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#nosotros">Nosotros</a>
+                    <a class="nav-link" href="#nosotros">Esencia</a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#menu">Menú</a>
+                    <a class="nav-link" href="#menu">Carta</a>
                 </li>
 
                 <li class="nav-item">
@@ -470,7 +579,7 @@
                 </li>
 
                 <li class="nav-item ms-3">
-                    <a class="btn btn-dorado" href="#reservaciones">
+                    <a class="btn-bronce" href="#reservaciones">
                         Reservar
                     </a>
                 </li>
@@ -483,9 +592,9 @@
 
 </nav>
 
-<!-- MENÚ LATERAL PARA CELULARES -->
+<!-- MENÚ PARA CELULARES -->
 
-<div class="offcanvas offcanvas-end text-bg-dark"
+<div class="offcanvas offcanvas-end"
      tabindex="-1"
      id="menuLateral">
 
@@ -503,16 +612,12 @@
 
     <div class="offcanvas-body">
 
-        <ul class="navbar-nav">
-
-            <li><a class="nav-link" href="#inicio">Inicio</a></li>
-            <li><a class="nav-link" href="#nosotros">Nosotros</a></li>
-            <li><a class="nav-link" href="#menu">Menú</a></li>
-            <li><a class="nav-link" href="#galeria">Galería</a></li>
-            <li><a class="nav-link" href="#sucursales">Sucursales</a></li>
-            <li><a class="nav-link" href="#reservaciones">Reservaciones</a></li>
-
-        </ul>
+        <a class="nav-link" href="#inicio">Inicio</a>
+        <a class="nav-link" href="#nosotros">Esencia</a>
+        <a class="nav-link" href="#menu">Carta</a>
+        <a class="nav-link" href="#galeria">Galería</a>
+        <a class="nav-link" href="#sucursales">Sucursales</a>
+        <a class="nav-link" href="#reservaciones">Reservaciones</a>
 
     </div>
 
@@ -525,25 +630,23 @@
     <div class="container">
 
         <span class="subtitulo">
-            Cocina mexicana contemporánea
+            México · Gastronomía · Tradición
         </span>
 
         <h1>Porfirio's</h1>
 
-        <div class="ornamento">
-            ━━━━━ ◇ ━━━━━
-        </div>
+        <div class="linea"></div>
 
         <p>
-            México se disfruta en cada bocado.
+            El carácter de México, servido a la mesa.
         </p>
 
-        <a href="#menu" class="btn btn-dorado m-2">
-            Descubrir el menú
+        <a href="#menu" class="btn-bronce m-2">
+            Descubrir la carta
         </a>
 
-        <a href="#nosotros" class="btn btn-outline-light rounded-0 m-2 px-4 py-2">
-            Conócenos
+        <a href="#nosotros" class="btn-bronce m-2">
+            Nuestra esencia
         </a>
 
     </div>
@@ -564,7 +667,7 @@
 
                 <img class="foto-nosotros"
                      src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1000&auto=format&fit=crop"
-                     alt="Interior de restaurante elegante, fotografía ilustrativa"
+                     alt="Interior elegante de restaurante, imagen ilustrativa"
                      loading="lazy">
 
             </div>
@@ -572,39 +675,41 @@
             <div class="col-lg-6">
 
                 <span class="subtitulo">
-                    Nuestra esencia
+                    01 — Nuestra esencia
                 </span>
 
-                <h2>Tradición que se transforma.</h2>
+                <h2 class="mt-3">
+                    La elegancia de nuestras raíces.
+                </h2>
 
-                <div class="ornamento">━━━━ ◇</div>
+                <div class="linea ms-0"></div>
 
                 <p>
                     Porfirio's es un concepto gastronómico de
-                    Grupo Anderson's que celebra la riqueza
-                    de la cocina mexicana mediante una propuesta
+                    Grupo Anderson's que celebra la riqueza de
+                    la cocina mexicana mediante una propuesta
                     contemporánea.
                 </p>
 
                 <p>
-                    Su gastronomía se inspira en los sabores de
-                    los mercados, las calles y las cocinas
-                    tradicionales de México, combinando ingredientes
-                    representativos con presentaciones creativas.
+                    Su gastronomía se inspira en los mercados,
+                    las calles y las cocinas tradicionales de
+                    México, reinterpretando sus sabores mediante
+                    presentaciones creativas.
                 </p>
 
                 <p>
-                    La experiencia busca reunir gastronomía,
-                    cultura, música y hospitalidad en un ambiente
-                    elegante.
+                    Una experiencia donde la tradición, la
+                    hospitalidad y la distinción se encuentran
+                    alrededor de la mesa.
                 </p>
 
                 <a href="https://porfirios.com.mx/"
                    target="_blank"
                    rel="noopener"
-                   class="btn btn-dorado">
+                   class="btn-bronce">
 
-                    Conocer sitio oficial
+                    Conocer más
 
                 </a>
 
@@ -618,486 +723,49 @@
 
 <!-- MENÚ GASTRONÓMICO -->
 
-<section id="menu" class="fondo-verde">
+<section id="menu" class="fondo-oscuro">
 
     <div class="container revelar">
 
         <div class="text-center mb-5">
 
             <span class="subtitulo">
-                De México para el mundo
+                02 — Selección gastronómica
             </span>
 
-            <h2>Nuestra gastronomía</h2>
+            <h2 class="mt-3">
+                Una mesa con carácter.
+            </h2>
 
-            <div class="ornamento">━━━━ ◇ ━━━━</div>
+            <div class="linea"></div>
 
             <p>
-                Explora una selección representativa de la cocina mexicana.
+                Sabores que conservan su identidad.
             </p>
 
         </div>
 
-        <!-- Pestañas Bootstrap -->
-
         <ul class="nav nav-pills justify-content-center mb-5"
+            id="categorias"
             role="tablist">
-
-            <li class="nav-item">
-                <button class="nav-link active"
-                        data-bs-toggle="pill"
-                        data-bs-target="#entradas"
-                        type="button">
-
-                    Entradas
-
-                </button>
-            </li>
-
-            <li class="nav-item">
-                <button class="nav-link"
-                        data-bs-toggle="pill"
-                        data-bs-target="#tacos"
-                        type="button">
-
-                    Tacos
-
-                </button>
-            </li>
-
-            <li class="nav-item">
-                <button class="nav-link"
-                        data-bs-toggle="pill"
-                        data-bs-target="#fuertes"
-                        type="button">
-
-                    Platos fuertes
-
-                </button>
-            </li>
-
-            <li class="nav-item">
-                <button class="nav-link"
-                        data-bs-toggle="pill"
-                        data-bs-target="#postres"
-                        type="button">
-
-                    Postres
-
-                </button>
-            </li>
-
-            <li class="nav-item">
-                <button class="nav-link"
-                        data-bs-toggle="pill"
-                        data-bs-target="#bebidas"
-                        type="button">
-
-                    Bebidas
-
-                </button>
-            </li>
-
         </ul>
 
-        <div class="tab-content">
-
-            <!-- Entradas -->
-
-            <div class="tab-pane fade show active" id="entradas">
-
-                <div class="row g-4">
-
-                    <div class="col-md-4">
-
-                        <article class="card platillo">
-
-                            <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=800&auto=format&fit=crop"
-                                 alt="Ingredientes frescos, imagen ilustrativa">
-
-                            <div class="card-body">
-
-                                <h3>Guacamole</h3>
-
-                                <p>
-                                    Aguacate fresco acompañado de
-                                    ingredientes tradicionales mexicanos.
-                                </p>
-
-                            </div>
-
-                        </article>
-
-                    </div>
-
-                    <div class="col-md-4">
-
-                        <article class="card platillo">
-
-                            <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=800&auto=format&fit=crop"
-                                 alt="Antojitos mexicanos, imagen ilustrativa">
-
-                            <div class="card-body">
-
-                                <h3>Quesabirria</h3>
-
-                                <p>
-                                    Tortillas, queso fundido y carne,
-                                    inspirados en la tradición mexicana.
-                                </p>
-
-                            </div>
-
-                        </article>
-
-                    </div>
-
-                    <div class="col-md-4">
-
-                        <article class="card platillo">
-
-                            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&auto=format&fit=crop"
-                                 alt="Vegetales frescos, imagen ilustrativa">
-
-                            <div class="card-body">
-
-                                <h3>Ensalada fresca</h3>
-
-                                <p>
-                                    Una combinación de vegetales
-                                    frescos y sabores naturales.
-                                </p>
-
-                            </div>
-
-                        </article>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- Tacos -->
-
-            <div class="tab-pane fade" id="tacos">
-
-                <div class="row g-4">
-
-                    <div class="col-md-4">
-
-                        <article class="card platillo">
-
-                            <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=800&auto=format&fit=crop"
-                                 alt="Tacos mexicanos ilustrativos">
-
-                            <div class="card-body">
-
-                                <h3>Tacos al pastor</h3>
-
-                                <p>
-                                    Carne marinada, piña, cebolla,
-                                    cilantro y tortillas de maíz.
-                                </p>
-
-                            </div>
-
-                        </article>
-
-                    </div>
-
-                    <div class="col-md-4">
-
-                        <article class="card platillo">
-
-                            <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800&auto=format&fit=crop"
-                                 alt="Tacos de carne ilustrativos">
-
-                            <div class="card-body">
-
-                                <h3>Tacos de rib eye</h3>
-
-                                <p>
-                                    Carne de res acompañada de
-                                    tortillas y salsas mexicanas.
-                                </p>
-
-                            </div>
-
-                        </article>
-
-                    </div>
-
-                    <div class="col-md-4">
-
-                        <article class="card platillo">
-
-                            <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=800&auto=format&fit=crop"
-                                 alt="Tacos de barbacoa ilustrativos">
-
-                            <div class="card-body">
-
-                                <h3>Tacos de barbacoa</h3>
-
-                                <p>
-                                    Una preparación inspirada en
-                                    la cocina tradicional de México.
-                                </p>
-
-                            </div>
-
-                        </article>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- Platos fuertes -->
-
-            <div class="tab-pane fade" id="fuertes">
-
-                <div class="row g-4">
-
-                    <div class="col-md-4">
-
-                        <article class="card platillo">
-
-                            <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=800&auto=format&fit=crop"
-                                 alt="Corte de carne ilustrativo">
-
-                            <div class="card-body">
-
-                                <h3>Rib eye</h3>
-
-                                <p>
-                                    Corte de res preparado a la
-                                    parrilla, ideal para compartir.
-                                </p>
-
-                            </div>
-
-                        </article>
-
-                    </div>
-
-                    <div class="col-md-4">
-
-                        <article class="card platillo">
-
-                            <img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=800&auto=format&fit=crop"
-                                 alt="Platillo gourmet ilustrativo">
-
-                            <div class="card-body">
-
-                                <h3>Enmoladas</h3>
-
-                                <p>
-                                    Tortillas acompañadas de mole,
-                                    uno de los sabores emblemáticos
-                                    de México.
-                                </p>
-
-                            </div>
-
-                        </article>
-
-                    </div>
-
-                    <div class="col-md-4">
-
-                        <article class="card platillo">
-
-                            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800&auto=format&fit=crop"
-                                 alt="Carne a la parrilla ilustrativa">
-
-                            <div class="card-body">
-
-                                <h3>Arrachera</h3>
-
-                                <p>
-                                    Carne a la parrilla acompañada
-                                    de guarniciones mexicanas.
-                                </p>
-
-                            </div>
-
-                        </article>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- Postres -->
-
-            <div class="tab-pane fade" id="postres">
-
-                <div class="row g-4">
-
-                    <div class="col-md-4">
-
-                        <article class="card platillo">
-
-                            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800&auto=format&fit=crop"
-                                 alt="Postre dulce ilustrativo">
-
-                            <div class="card-body">
-
-                                <h3>Flan tradicional</h3>
-
-                                <p>
-                                    Un clásico postre de textura
-                                    suave y sabor a caramelo.
-                                </p>
-
-                            </div>
-
-                        </article>
-
-                    </div>
-
-                    <div class="col-md-4">
-
-                        <article class="card platillo">
-
-                            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=800&auto=format&fit=crop"
-                                 alt="Helado ilustrativo">
-
-                            <div class="card-body">
-
-                                <h3>Helados artesanales</h3>
-
-                                <p>
-                                    Una selección de sabores
-                                    dulces y refrescantes.
-                                </p>
-
-                            </div>
-
-                        </article>
-
-                    </div>
-
-                    <div class="col-md-4">
-
-                        <article class="card platillo">
-
-                            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&auto=format&fit=crop"
-                                 alt="Pastel de chocolate ilustrativo">
-
-                            <div class="card-body">
-
-                                <h3>Pastel de chocolate</h3>
-
-                                <p>
-                                    Una propuesta dulce para
-                                    finalizar la experiencia.
-                                </p>
-
-                            </div>
-
-                        </article>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- Bebidas -->
-
-            <div class="tab-pane fade" id="bebidas">
-
-                <div class="row g-4">
-
-                    <div class="col-md-4">
-
-                        <article class="card platillo">
-
-                            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800&auto=format&fit=crop"
-                                 alt="Bebida refrescante ilustrativa">
-
-                            <div class="card-body">
-
-                                <h3>Aguas frescas</h3>
-
-                                <p>
-                                    Bebidas inspiradas en los
-                                    sabores tradicionales mexicanos.
-                                </p>
-
-                            </div>
-
-                        </article>
-
-                    </div>
-
-                    <div class="col-md-4">
-
-                        <article class="card platillo">
-
-                            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&auto=format&fit=crop"
-                                 alt="Taza de café">
-
-                            <div class="card-body">
-
-                                <h3>Café</h3>
-
-                                <p>
-                                    Una bebida aromática para
-                                    acompañar los postres.
-                                </p>
-
-                            </div>
-
-                        </article>
-
-                    </div>
-
-                    <div class="col-md-4">
-
-                        <article class="card platillo">
-
-                            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800&auto=format&fit=crop"
-                                 alt="Limonada ilustrativa">
-
-                            <div class="card-body">
-
-                                <h3>Limonada</h3>
-
-                                <p>
-                                    Una opción cítrica y refrescante.
-                                </p>
-
-                            </div>
-
-                        </article>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
+        <div class="tab-content" id="contenidoMenu"></div>
 
         <div class="text-center mt-5">
 
             <p class="small">
-                Menú ilustrativo para fines académicos.
-                Consulta la carta oficial para conocer los platillos,
-                ingredientes, precios y disponibilidad reales.
+                Selección gastronómica ilustrativa.
+                Consulta la carta oficial para conocer
+                platillos, precios y disponibilidad.
             </p>
 
             <a href="https://porfirios.com.mx/"
                target="_blank"
                rel="noopener"
-               class="btn btn-dorado">
+               class="btn-bronce">
 
-                Consultar menú oficial
+                Consultar carta oficial
 
             </a>
 
@@ -1116,12 +784,14 @@
         <div class="text-center mb-5">
 
             <span class="subtitulo">
-                Momentos para recordar
+                03 — Nuestra atmósfera
             </span>
 
-            <h2>Una experiencia mexicana</h2>
+            <h2 class="mt-3">
+                Instantes que permanecen.
+            </h2>
 
-            <div class="ornamento">━━━━ ◇ ━━━━</div>
+            <div class="linea"></div>
 
         </div>
 
@@ -1135,6 +805,7 @@
                         data-bs-target="#galeriaRestaurante"
                         data-bs-slide-to="0"
                         class="active"
+                        aria-current="true"
                         aria-label="Imagen 1">
                 </button>
 
@@ -1158,15 +829,13 @@
 
                     <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&auto=format&fit=crop"
                          class="d-block w-100"
-                         alt="Ambiente de restaurante ilustrativo">
+                         alt="Ambiente elegante ilustrativo">
 
                     <div class="carousel-caption">
 
-                        <h3>Ambientes inolvidables</h3>
+                        <h3>El arte de recibir.</h3>
 
-                        <p>
-                            Elegancia y hospitalidad.
-                        </p>
+                        <p>Elegancia en cada detalle.</p>
 
                     </div>
 
@@ -1176,15 +845,13 @@
 
                     <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=1600&auto=format&fit=crop"
                          class="d-block w-100"
-                         alt="Gastronomía mexicana">
+                         alt="Gastronomía mexicana ilustrativa">
 
                     <div class="carousel-caption">
 
-                        <h3>Sabores de México</h3>
+                        <h3>La esencia de México.</h3>
 
-                        <p>
-                            Tradición en cada platillo.
-                        </p>
+                        <p>Tradición y carácter.</p>
 
                     </div>
 
@@ -1194,15 +861,13 @@
 
                     <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=1600&auto=format&fit=crop"
                          class="d-block w-100"
-                         alt="Presentación gastronómica">
+                         alt="Presentación gastronómica ilustrativa">
 
                     <div class="carousel-caption">
 
-                        <h3>Pasión por la gastronomía</h3>
+                        <h3>Una experiencia distinta.</h3>
 
-                        <p>
-                            Una experiencia para compartir.
-                        </p>
+                        <p>Sabores para recordar.</p>
 
                     </div>
 
@@ -1242,15 +907,21 @@
 
 <!-- EXPERIENCIA -->
 
-<section class="fondo-verde">
+<section class="fondo-oscuro">
 
     <div class="container revelar">
 
         <div class="text-center mb-5">
 
-            <span class="subtitulo">Más que un restaurante</span>
+            <span class="subtitulo">
+                04 — Nuestra filosofía
+            </span>
 
-            <h2>Una celebración de México</h2>
+            <h2 class="mt-3">
+                El arte de recibir.
+            </h2>
+
+            <div class="linea"></div>
 
         </div>
 
@@ -1262,10 +933,10 @@
 
                     <div class="numero">01</div>
 
-                    <h3>Cultura</h3>
+                    <h3>Tradición</h3>
 
                     <p>
-                        Sabores y tradiciones que representan
+                        Sabores y costumbres que representan
                         la identidad de México.
                     </p>
 
@@ -1279,11 +950,11 @@
 
                     <div class="numero">02</div>
 
-                    <h3>Música</h3>
+                    <h3>Distinción</h3>
 
                     <p>
-                        Un ambiente inspirado en la riqueza
-                        musical y cultural mexicana.
+                        Una atmósfera donde la elegancia
+                        reside en los pequeños detalles.
                     </p>
 
                 </div>
@@ -1299,8 +970,8 @@
                     <h3>Innovación</h3>
 
                     <p>
-                        Presentaciones contemporáneas que
-                        reinterpretan la cocina tradicional.
+                        Una interpretación contemporánea
+                        de nuestras raíces gastronómicas.
                     </p>
 
                 </div>
@@ -1321,14 +992,15 @@
 
         <div class="text-center mb-5">
 
-            <span class="subtitulo">Encuéntranos</span>
+            <span class="subtitulo">
+                05 — Encuéntranos
+            </span>
 
-            <h2>Destinos gastronómicos</h2>
+            <h2 class="mt-3">
+                Destinos con identidad.
+            </h2>
 
-            <p>
-                Explora algunas de las ciudades asociadas
-                con el concepto Porfirio's.
-            </p>
+            <div class="linea"></div>
 
         </div>
 
@@ -1344,7 +1016,7 @@
 
                     <p>Zona Hotelera</p>
 
-                    <a class="btn btn-dorado"
+                    <a class="btn-bronce"
                        href="https://www.google.com/maps/search/?api=1&query=Porfirios+Cancun"
                        target="_blank"
                        rel="noopener">
@@ -1367,7 +1039,7 @@
 
                     <p>Quinta Avenida</p>
 
-                    <a class="btn btn-dorado"
+                    <a class="btn-bronce"
                        href="https://www.google.com/maps/search/?api=1&query=Porfirios+Playa+del+Carmen"
                        target="_blank"
                        rel="noopener">
@@ -1390,7 +1062,7 @@
 
                     <p>Zona de Polanco</p>
 
-                    <a class="btn btn-dorado"
+                    <a class="btn-bronce"
                        href="https://www.google.com/maps/search/?api=1&query=Porfirios+Polanco"
                        target="_blank"
                        rel="noopener">
@@ -1406,8 +1078,8 @@
         </div>
 
         <p class="text-center small mt-4">
-            Consulta el sitio oficial para confirmar las sucursales
-            activas, sus direcciones y horarios.
+            Consulta el sitio oficial para confirmar
+            las sucursales activas, horarios y direcciones.
         </p>
 
     </div>
@@ -1416,15 +1088,21 @@
 
 <!-- RESERVACIONES -->
 
-<section id="reservaciones" class="fondo-verde">
+<section id="reservaciones" class="fondo-oscuro">
 
     <div class="container revelar">
 
         <div class="text-center mb-5">
 
-            <span class="subtitulo">Tu próxima experiencia</span>
+            <span class="subtitulo">
+                06 — Su próxima experiencia
+            </span>
 
-            <h2>Reserva tu mesa</h2>
+            <h2 class="mt-3">
+                Su mesa le espera.
+            </h2>
+
+            <div class="linea"></div>
 
             <p>
                 Formulario de demostración académica.
@@ -1440,13 +1118,13 @@
                 <div class="col-md-6">
 
                     <label for="nombre" class="form-label">
-                        Nombre completo
+                        Nombre de ejemplo
                     </label>
 
                     <input type="text"
                            class="form-control"
                            id="nombre"
-                           placeholder="Tu nombre"
+                           placeholder="Nombre ficticio"
                            required>
 
                 </div>
@@ -1454,13 +1132,13 @@
                 <div class="col-md-6">
 
                     <label for="correo" class="form-label">
-                        Correo electrónico
+                        Correo de ejemplo
                     </label>
 
                     <input type="email"
                            class="form-control"
                            id="correo"
-                           placeholder="correo@ejemplo.com"
+                           placeholder="ejemplo@example.com"
                            required>
 
                 </div>
@@ -1475,7 +1153,7 @@
                             id="sucursal"
                             required>
 
-                        <option value="">Selecciona una sucursal</option>
+                        <option value="">Seleccionar sucursal</option>
                         <option>Cancún</option>
                         <option>Playa del Carmen</option>
                         <option>Polanco</option>
@@ -1544,11 +1222,11 @@
                         <input class="form-check-input"
                                type="radio"
                                name="motivo"
-                               id="comida"
+                               id="familiar"
                                value="Comida familiar"
                                checked>
 
-                        <label class="form-check-label" for="comida">
+                        <label class="form-check-label" for="familiar">
                             Comida familiar
                         </label>
 
@@ -1559,10 +1237,10 @@
                         <input class="form-check-input"
                                type="radio"
                                name="motivo"
-                               id="cumple"
+                               id="cumpleanos"
                                value="Cumpleaños">
 
-                        <label class="form-check-label" for="cumple">
+                        <label class="form-check-label" for="cumpleanos">
                             Cumpleaños
                         </label>
 
@@ -1593,8 +1271,7 @@
                     <textarea class="form-control"
                               id="comentarios"
                               rows="4"
-                              placeholder="Escribe tus comentarios">
-                    </textarea>
+                              placeholder="Comentarios de ejemplo"></textarea>
 
                 </div>
 
@@ -1608,10 +1285,8 @@
                                required>
 
                         <label class="form-check-label" for="aceptar">
-
-                            Entiendo que este formulario es una
-                            demostración y no realiza una reserva real.
-
+                            Entiendo que este formulario es
+                            una simulación académica.
                         </label>
 
                     </div>
@@ -1620,11 +1295,8 @@
 
                 <div class="col-12 text-center">
 
-                    <button type="submit"
-                            class="btn btn-dorado">
-
+                    <button type="submit" class="btn-bronce">
                         Simular reservación
-
                     </button>
 
                 </div>
@@ -1637,9 +1309,12 @@
 
 </section>
 
-<!-- MODAL DE CONFIRMACIÓN -->
+<!-- VENTANA DE CONFIRMACIÓN -->
 
-<div class="modal fade" id="confirmacion" tabindex="-1">
+<div class="modal fade"
+     id="confirmacion"
+     tabindex="-1"
+     aria-labelledby="tituloConfirmacion">
 
     <div class="modal-dialog modal-dialog-centered">
 
@@ -1647,7 +1322,7 @@
 
             <div class="modal-header">
 
-                <h3 class="modal-title">
+                <h3 class="modal-title" id="tituloConfirmacion">
                     Solicitud de demostración
                 </h3>
 
@@ -1665,7 +1340,7 @@
 
                 <div class="alert alert-warning">
 
-                    Esta solicitud es únicamente una simulación.
+                    Esta solicitud es una simulación.
                     No se enviaron datos al restaurante.
 
                 </div>
@@ -1675,7 +1350,7 @@
             <div class="modal-footer">
 
                 <button type="button"
-                        class="btn btn-secondary"
+                        class="btn-bronce"
                         data-bs-dismiss="modal">
 
                     Cerrar
@@ -1685,7 +1360,7 @@
                 <a href="https://porfirios.com.mx/"
                    target="_blank"
                    rel="noopener"
-                   class="btn btn-dorado">
+                   class="btn-bronce">
 
                     Sitio oficial
 
@@ -1707,9 +1382,15 @@
 
         <div class="text-center mb-5">
 
-            <span class="subtitulo">Información adicional</span>
+            <span class="subtitulo">
+                07 — Información adicional
+            </span>
 
-            <h2>Preguntas frecuentes</h2>
+            <h2 class="mt-3">
+                Preguntas frecuentes.
+            </h2>
+
+            <div class="linea"></div>
 
         </div>
 
@@ -1723,7 +1404,7 @@
                             data-bs-toggle="collapse"
                             data-bs-target="#respuesta1">
 
-                        ¿Qué tipo de comida ofrece Porfirio's?
+                        ¿Qué tipo de cocina ofrece Porfirio's?
 
                     </button>
 
@@ -1735,8 +1416,8 @@
 
                     <div class="accordion-body">
 
-                        Cocina mexicana contemporánea inspirada
-                        en recetas y sabores tradicionales.
+                        Cocina mexicana contemporánea,
+                        inspirada en recetas y sabores tradicionales.
 
                     </div>
 
@@ -1764,9 +1445,8 @@
 
                     <div class="accordion-body">
 
-                        Los precios y platillos disponibles
-                        deben consultarse directamente en
-                        los canales oficiales del restaurante.
+                        Los precios y la disponibilidad
+                        deben consultarse en la carta oficial.
 
                     </div>
 
@@ -1782,7 +1462,7 @@
                             data-bs-toggle="collapse"
                             data-bs-target="#respuesta3">
 
-                        ¿Puedo celebrar un cumpleaños?
+                        ¿Puedo celebrar una ocasión especial?
 
                     </button>
 
@@ -1794,9 +1474,8 @@
 
                     <div class="accordion-body">
 
-                        Consulta con la sucursal las opciones
-                        disponibles para celebraciones y
-                        ocasiones especiales.
+                        Consulta directamente con la sucursal
+                        las opciones disponibles para celebraciones.
 
                     </div>
 
@@ -1812,7 +1491,7 @@
                             data-bs-toggle="collapse"
                             data-bs-target="#respuesta4">
 
-                        ¿La reservación de esta página es real?
+                        ¿Esta página realiza reservaciones reales?
 
                     </button>
 
@@ -1846,21 +1525,29 @@
 
 <footer>
 
+    <div class="monograma">P</div>
+
     <h2>PORFIRIO'S</h2>
 
-    <div class="ornamento">━━━━ ◇ ━━━━</div>
+    <div class="linea"></div>
 
-    <p>Cocina mexicana contemporánea</p>
+    <p style="font-family: 'Cormorant Garamond', serif;
+              font-size: 25px;
+              font-style: italic;">
+
+        La distinción está en los detalles.
+
+    </p>
 
     <a href="https://porfirios.com.mx/"
        target="_blank"
        rel="noopener">
 
-        Página oficial
+        Sitio oficial
 
     </a>
 
-    <span class="mx-2">|</span>
+    <span class="mx-3">|</span>
 
     <a href="#inicio">Volver al inicio</a>
 
@@ -1876,7 +1563,7 @@
 
         <br>
 
-        Fotografías ilustrativas obtenidas de Unsplash.
+        Fotografías ilustrativas de Unsplash.
 
         <br>
 
@@ -1890,159 +1577,362 @@
 
 </footer>
 
-<!-- BOTÓN PARA VOLVER ARRIBA -->
-
-<button id="volverArriba"
-        aria-label="Volver arriba">
-
+<button id="volverArriba" aria-label="Volver arriba">
     ↑
-
 </button>
 
 <!-- BOOTSTRAP JAVASCRIPT -->
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-<!-- JAVASCRIPT PERSONALIZADO -->
-
 <script>
 
-    // Año automático
+/* INFORMACIÓN DEL MENÚ */
 
-    document.getElementById("anio").textContent =
-        new Date().getFullYear();
+const menu = {
 
-    // Animaciones al desplazarse
+    entradas: {
 
-    const elementos = document.querySelectorAll(".revelar");
+        titulo: "Entradas",
 
-    const observador = new IntersectionObserver(
-        function(entradas) {
+        platillos: [
 
-            entradas.forEach(function(entrada) {
+            {
+                nombre: "Guacamole",
+                descripcion: "Aguacate fresco e ingredientes tradicionales mexicanos.",
+                foto: "1540189549336-e6e99c3679fe"
+            },
 
-                if (entrada.isIntersecting) {
+            {
+                nombre: "Quesabirria",
+                descripcion: "Tortillas, queso fundido y carne.",
+                foto: "1551504734-5ee1c4a1479b"
+            },
 
-                    entrada.target.classList.add("visible");
+            {
+                nombre: "Ensalada fresca",
+                descripcion: "Una selección de vegetales y sabores naturales.",
+                foto: "1512621776951-a57141f2eefd"
+            }
 
-                    observador.unobserve(entrada.target);
+        ]
 
-                }
+    },
 
-            });
+    tacos: {
 
-        },
-        {
-            threshold: 0.08
-        }
-    );
+        titulo: "Tacos",
 
-    elementos.forEach(function(elemento) {
+        platillos: [
+
+            {
+                nombre: "Tacos al pastor",
+                descripcion: "Carne marinada, piña, cebolla y cilantro.",
+                foto: "1551504734-5ee1c4a1479b"
+            },
+
+            {
+                nombre: "Tacos de rib eye",
+                descripcion: "Carne de res, tortillas y salsas mexicanas.",
+                foto: "1565299585323-38d6b0865b47"
+            },
+
+            {
+                nombre: "Tacos de barbacoa",
+                descripcion: "Una preparación inspirada en la tradición mexicana.",
+                foto: "1551504734-5ee1c4a1479b"
+            }
+
+        ]
+
+    },
+
+    fuertes: {
+
+        titulo: "Platos fuertes",
+
+        platillos: [
+
+            {
+                nombre: "Rib eye",
+                descripcion: "Corte de res preparado a la parrilla.",
+                foto: "1546833999-b9f581a1996d"
+            },
+
+            {
+                nombre: "Enmoladas",
+                descripcion: "Tortillas acompañadas de mole mexicano.",
+                foto: "1432139555190-58524dae6a55"
+            },
+
+            {
+                nombre: "Arrachera",
+                descripcion: "Carne a la parrilla con guarniciones mexicanas.",
+                foto: "1544025162-d76694265947"
+            }
+
+        ]
+
+    },
+
+    postres: {
+
+        titulo: "Postres",
+
+        platillos: [
+
+            {
+                nombre: "Flan tradicional",
+                descripcion: "Un clásico de textura suave y sabor a caramelo.",
+                foto: "1488477181946-6428a0291777"
+            },
+
+            {
+                nombre: "Helados artesanales",
+                descripcion: "Una selección de sabores dulces y refrescantes.",
+                foto: "1563805042-7684c019e1cb"
+            },
+
+            {
+                nombre: "Pastel de chocolate",
+                descripcion: "El último detalle de una gran experiencia.",
+                foto: "1578985545062-69928b1d9587"
+            }
+
+        ]
+
+    },
+
+    bebidas: {
+
+        titulo: "Bebidas",
+
+        platillos: [
+
+            {
+                nombre: "Aguas frescas",
+                descripcion: "Sabores tradicionales y refrescantes.",
+                foto: "1544145945-f90425340c7e"
+            },
+
+            {
+                nombre: "Café",
+                descripcion: "Una bebida aromática para acompañar los postres.",
+                foto: "1509042239860-f550ce710b93"
+            },
+
+            {
+                nombre: "Limonada",
+                descripcion: "Una opción cítrica y refrescante.",
+                foto: "1544145945-f90425340c7e"
+            }
+
+        ]
+
+    }
+
+};
+
+/* CREACIÓN DE LAS PESTAÑAS Y TARJETAS */
+
+const categorias = document.getElementById("categorias");
+
+const contenidoMenu = document.getElementById("contenidoMenu");
+
+Object.entries(menu).forEach(([id, categoria], indice) => {
+
+    categorias.innerHTML += `
+
+        <li class="nav-item" role="presentation">
+
+            <button class="nav-link ${indice === 0 ? "active" : ""}"
+                    id="tab-${id}"
+                    data-bs-toggle="pill"
+                    data-bs-target="#${id}"
+                    role="tab"
+                    aria-controls="${id}"
+                    aria-selected="${indice === 0}"
+                    type="button">
+
+                ${categoria.titulo}
+
+            </button>
+
+        </li>
+
+    `;
+
+    const tarjetas = categoria.platillos.map(platillo => `
+
+        <div class="col-md-4">
+
+            <article class="card platillo">
+
+                <img src="https://images.unsplash.com/photo-${platillo.foto}?w=800&auto=format&fit=crop"
+                     alt="Fotografía ilustrativa de gastronomía"
+                     loading="lazy">
+
+                <div class="card-body">
+
+                    <h3>${platillo.nombre}</h3>
+
+                    <p>${platillo.descripcion}</p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    `).join("");
+
+    contenidoMenu.innerHTML += `
+
+        <div class="tab-pane fade ${indice === 0 ? "show active" : ""}"
+             id="${id}"
+             role="tabpanel"
+             aria-labelledby="tab-${id}">
+
+            <div class="row g-4">
+
+                ${tarjetas}
+
+            </div>
+
+        </div>
+
+    `;
+
+});
+
+/* AÑO AUTOMÁTICO */
+
+document.getElementById("anio").textContent =
+    new Date().getFullYear();
+
+/* ANIMACIONES AL DESPLAZARSE */
+
+if ("IntersectionObserver" in window) {
+
+    document.body.classList.add("js-activo");
+
+    const observador = new IntersectionObserver(entradas => {
+
+        entradas.forEach(entrada => {
+
+            if (entrada.isIntersecting) {
+
+                entrada.target.classList.add("visible");
+
+                observador.unobserve(entrada.target);
+
+            }
+
+        });
+
+    }, {
+
+        threshold: 0.08
+
+    });
+
+    document.querySelectorAll(".revelar").forEach(elemento => {
 
         observador.observe(elemento);
 
     });
 
-    // Fecha mínima del formulario
+}
 
-    const hoy = new Date();
+/* FECHA MÍNIMA */
 
-    const fechaActual =
-        hoy.getFullYear() + "-" +
-        String(hoy.getMonth() + 1).padStart(2, "0") + "-" +
-        String(hoy.getDate()).padStart(2, "0");
+const hoy = new Date();
 
-    document.getElementById("fecha").min = fechaActual;
+const fechaActual =
+    hoy.getFullYear() + "-" +
+    String(hoy.getMonth() + 1).padStart(2, "0") + "-" +
+    String(hoy.getDate()).padStart(2, "0");
 
-    // Formulario de reservación demostrativo
+document.getElementById("fecha").min = fechaActual;
 
-    const formulario = document.getElementById("formReserva");
+/* FORMULARIO DEMOSTRATIVO */
 
-    formulario.addEventListener("submit", function(evento) {
+const formulario = document.getElementById("formReserva");
 
-        evento.preventDefault();
+formulario.addEventListener("submit", function(evento) {
 
-        const nombre =
-            document.getElementById("nombre").value;
+    evento.preventDefault();
 
-        const sucursal =
-            document.getElementById("sucursal").value;
+    const nombre = document.getElementById("nombre").value;
 
-        const personas =
-            document.getElementById("personas").value;
+    const sucursal = document.getElementById("sucursal").value;
 
-        const fecha =
-            document.getElementById("fecha").value;
+    const personas = document.getElementById("personas").value;
 
-        const hora =
-            document.getElementById("hora").value;
+    const fecha = document.getElementById("fecha").value;
 
-        document.getElementById("mensajeReserva").textContent =
+    const hora = document.getElementById("hora").value;
 
-            "Gracias, " + nombre +
-            ". Has simulado una reservación para " +
-            personas + " en " + sucursal +
-            ", el día " + fecha +
-            " a las " + hora + ".";
+    document.getElementById("mensajeReserva").textContent =
 
-        const modal = new bootstrap.Modal(
-            document.getElementById("confirmacion")
-        );
+        "Gracias, " + nombre +
+        ". Has simulado una reservación para " +
+        personas + " en " + sucursal +
+        ", el día " + fecha +
+        " a las " + hora + ".";
 
-        modal.show();
+    const modal = new bootstrap.Modal(
+        document.getElementById("confirmacion")
+    );
 
-        formulario.reset();
+    modal.show();
+
+    formulario.reset();
+
+});
+
+/* BOTÓN VOLVER ARRIBA */
+
+const botonArriba = document.getElementById("volverArriba");
+
+window.addEventListener("scroll", function() {
+
+    botonArriba.style.display =
+        window.scrollY > 400 ? "block" : "none";
+
+});
+
+botonArriba.addEventListener("click", function() {
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
 
     });
 
-    // Botón para volver arriba
+});
 
-    const botonArriba =
-        document.getElementById("volverArriba");
+/* CERRAR MENÚ LATERAL */
 
-    window.addEventListener("scroll", function() {
+document.querySelectorAll("#menuLateral a").forEach(enlace => {
 
-        if (window.scrollY > 400) {
+    enlace.addEventListener("click", function() {
 
-            botonArriba.style.display = "block";
+        const menuLateral = bootstrap.Offcanvas.getInstance(
+            document.getElementById("menuLateral")
+        );
 
-        } else {
+        if (menuLateral) {
 
-            botonArriba.style.display = "none";
+            menuLateral.hide();
 
         }
 
     });
 
-    botonArriba.addEventListener("click", function() {
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-
-    });
-
-    // Cerrar menú lateral al seleccionar una sección
-
-    const enlacesLaterales =
-        document.querySelectorAll("#menuLateral a");
-
-    enlacesLaterales.forEach(function(enlace) {
-
-        enlace.addEventListener("click", function() {
-
-            const menu = bootstrap.Offcanvas.getInstance(
-                document.getElementById("menuLateral")
-            );
-
-            if (menu) {
-                menu.hide();
-            }
-
-        });
-
-    });
+});
 
 </script>
 
