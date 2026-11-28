@@ -1,0 +1,453 @@
+
+/* =====================================
+   PORFIRIO'S — QUIET LUXURY DESIGN
+   ===================================== */
+
+:root {
+    --verde: #171916;
+    --verde-claro: #292d26;
+    --marfil: #f0ece3;
+    --dorado: #968365;
+    --texto: #292923;
+    --madera: #44332d;
+}
+
+body {
+    background: var(--marfil);
+    color: var(--texto);
+    font-family: "Jost", sans-serif;
+    font-weight: 300;
+    line-height: 1.9;
+}
+
+h1, h2, h3, h4 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+}
+
+section {
+    padding: 110px 0;
+}
+
+/* Navegación discreta */
+
+.navbar {
+    background: #171916f5;
+    border-bottom: 1px solid #96836535;
+    padding: 22px 0;
+    backdrop-filter: blur(15px);
+}
+
+.navbar-brand {
+    font-size: 29px;
+    font-weight: 400;
+    letter-spacing: 6px;
+}
+
+.navbar .nav-link {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 400;
+    margin: 0 12px;
+}
+
+.navbar .nav-link:hover {
+    color: #b9a98d !important;
+}
+
+/* Portada cinematográfica */
+
+.hero {
+    min-height: 100vh;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(17, 19, 15, 0.72),
+            rgba(17, 19, 15, 0.40)
+        ),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&auto=format&fit=crop");
+
+    background-position: center;
+    background-size: cover;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 11vw, 140px);
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 7px;
+    color: #f0ece3;
+    animation: aparecer 1.8s ease;
+}
+
+.hero p {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 28px;
+    font-style: italic;
+    color: #e2dbce;
+}
+
+.subtitulo {
+    color: #78674e;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+}
+
+.hero .subtitulo,
+.fondo-verde .subtitulo {
+    color: #b9a98d;
+}
+
+/* Ornamentos minimalistas */
+
+.ornamento {
+    font-size: 0;
+    width: 65px;
+    height: 1px;
+    background: var(--dorado);
+    margin: 28px auto;
+}
+
+#nosotros .ornamento {
+    margin-left: 0;
+}
+
+/* Botones sobrios */
+
+.btn-dorado {
+    background: transparent;
+    color: var(--texto);
+    border: 1px solid var(--dorado);
+    border-radius: 0;
+    padding: 16px 30px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    transition: all 0.35s ease;
+}
+
+.hero .btn-dorado,
+.navbar .btn-dorado,
+.fondo-verde .btn-dorado {
+    color: var(--marfil);
+}
+
+.btn-dorado:hover {
+    background: var(--dorado);
+    border-color: var(--dorado);
+    color: #171916;
+    transform: none;
+}
+
+/* Fotografías editoriales */
+
+.foto-nosotros {
+    height: 530px;
+    border: none;
+    outline: none;
+    filter: saturate(0.65) contrast(1.05);
+}
+
+.fondo-verde {
+    background: #292d26;
+    color: #f0ece3;
+}
+
+/* Menú gastronómico */
+
+.platillo {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #96836555;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.platillo:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.platillo img {
+    height: 300px;
+    filter: saturate(0.65) brightness(0.88);
+    transition: filter 0.6s, transform 0.6s;
+}
+
+.platillo:hover img {
+    filter: saturate(0.9) brightness(1);
+    transform: scale(1.025);
+}
+
+.platillo .card-body {
+    padding: 25px 5px;
+}
+
+.platillo h3 {
+    font-size: 32px;
+    font-weight: 400;
+}
+
+.platillo p {
+    color: #c4bfb3;
+    font-size: 14px;
+}
+
+/* Categorías del menú */
+
+.nav-pills .nav-link {
+    border: none;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 12px 22px;
+}
+
+.nav-pills .nav-link.active {
+    background: transparent;
+    color: #d1c1a5 !important;
+    border-bottom: 1px solid #968365;
+}
+
+/* Galería */
+
+.carousel-item img {
+    height: 600px;
+    filter: saturate(0.6) brightness(0.75);
+}
+
+.carousel-caption {
+    background: transparent;
+    text-shadow: 0 2px 15px #000;
+    bottom: 35px;
+}
+
+.carousel-caption h3 {
+    font-size: 45px;
+    font-weight: 400;
+}
+
+/* Experiencia */
+
+.experiencia {
+    background: transparent;
+    border: none;
+    border-top: 1px solid #96836566;
+    padding: 35px 20px;
+}
+
+.experiencia:hover {
+    background: transparent;
+}
+
+.numero {
+    color: #b9a98d;
+    font-size: 45px;
+    font-weight: 400;
+}
+
+/* Sucursales */
+
+.sucursal {
+    background: transparent;
+    border: none;
+    border-top: 1px solid #968365;
+    padding: 35px 10px;
+}
+
+.sucursal:hover {
+    background: transparent;
+}
+
+.sucursal h3 {
+    font-size: 38px;
+}
+
+/* Reservaciones */
+
+.formulario {
+    background: #22251f;
+    border: 1px solid #96836555;
+    padding: 50px;
+}
+
+.form-label {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.form-control,
+.form-select {
+    background: #f0ece3;
+    border: 1px solid #96836566;
+    border-radius: 0;
+    color: #292d26;
+    padding: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: #f0ece3;
+    border-color: #968365;
+    box-shadow: none;
+}
+
+.form-check-input:checked {
+    background-color: #968365;
+    border-color: #968365;
+}
+
+/* Ventana de confirmación */
+
+.modal-content {
+    background: #f0ece3;
+    border: 1px solid #968365;
+    border-radius: 0;
+}
+
+.modal-header,
+.modal-footer {
+    border-color: #96836544;
+}
+
+/* Preguntas frecuentes */
+
+.accordion-item {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #96836555;
+    border-radius: 0 !important;
+}
+
+.accordion-button {
+    background: transparent;
+    color: #292d26;
+    padding: 25px 0;
+    font-weight: 400;
+}
+
+.accordion-button:not(.collapsed) {
+    background: transparent;
+    color: #78674e;
+    box-shadow: none;
+}
+
+/* Menú lateral */
+
+.offcanvas {
+    background: #171916 !important;
+}
+
+.offcanvas .nav-link {
+    font-size: 15px;
+    letter-spacing: 2px;
+    padding: 18px 0;
+    border-bottom: 1px solid #96836533;
+}
+
+/* Pie de página */
+
+footer {
+    background: #171916;
+    color: #c7c1b5;
+    border-top: 1px solid #96836533;
+    padding: 80px 20px;
+}
+
+footer h2 {
+    font-weight: 400;
+    font-size: 42px;
+    letter-spacing: 8px;
+}
+
+footer a {
+    color: #b9a98d;
+}
+
+#volverArriba {
+    background: #292d26;
+    color: #f0ece3;
+    border: 1px solid #968365;
+}
+
+/* Animaciones discretas */
+
+.revelar {
+    transform: translateY(15px);
+    transition: opacity 1.2s ease,
+                transform 1.2s ease;
+}
+
+.revelar.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Selección de texto */
+
+::selection {
+    background: #968365;
+    color: #f0ece3;
+}
+
+/* Barra de desplazamiento */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #171916;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #968365;
+}
+
+/* Adaptación a celulares */
+
+@media (max-width: 768px) {
+
+    section {
+        padding: 65px 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(40px, 11vw, 80px);
+        letter-spacing: 3px;
+    }
+
+    .hero p {
+        font-size: 22px;
+    }
+
+    .navbar-brand {
+        font-size: 23px;
+        letter-spacing: 4px;
+    }
+
+    .foto-nosotros {
+        height: 350px;
+    }
+
+    .carousel-item img {
+        height: 350px;
+    }
+
+    .carousel-caption h3 {
+        font-size: 28px;
+    }
+
+    .formulario {
+        padding: 25px;
+    }
+
+    .platillo img {
+        height: 260px;
+    }
+}
