@@ -2,27 +2,35 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Porfirio's, cocina mexicana contemporánea, tradición y elegancia.">
-<meta name="keywords" content="Porfirios, restaurante, gastronomía, México">
+<meta name="description" content="Porfirio's. El carácter de México, servido a la mesa. Proyecto académico de gastronomía mexicana.">
+<meta name="theme-color" content="#171916">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Porfirio's | Cocina Mexicana Contemporánea">
+<meta property="og:description" content="La elegancia de nuestras raíces. Descubre una experiencia gastronómica inspirada en México.">
+<meta property="og:image" content="https://porfirios-experience.d-cazares003.workers.dev/img/portada.jpg">
+<meta property="og:url" content="https://porfirios-experience.d-cazares003.workers.dev/">
 
 <title>Porfirio's | Cocina Mexicana Contemporánea</title>
 
-<!-- LOGOTIPO DE LA PESTAÑA -->
-
+<!-- FAVICON -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='24' fill='%23171916'/%3E%3Crect x='13' y='13' width='174' height='174' rx='16' fill='none' stroke='%23968365' stroke-width='2'/%3E%3Ctext x='100' y='151' fill='%23eae5da' font-family='Georgia,serif' font-size='150' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 
-<!-- BOOTSTRAP -->
+<!-- BOOTSTRAP Y TIPOGRAFÍAS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<!-- TIPOGRAFÍAS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
+
+/* IDENTIDAD VISUAL */
 
 :root {
     --negro: #171916;
@@ -31,6 +39,7 @@
     --bronce: #968365;
     --madera: #44332d;
     --texto: #292923;
+    --arena: #c5b59a;
 }
 
 * {
@@ -39,15 +48,15 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 90px;
+    scroll-padding-top: 100px;
 }
 
 body {
+    position: relative;
     margin: 0;
     background: var(--marfil);
     color: var(--texto);
     font-family: "Jost", sans-serif;
-    font-weight: 400;
     line-height: 1.9;
 }
 
@@ -57,7 +66,11 @@ h1, h2, h3, h4 {
 }
 
 h2 {
-    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+h3 {
+    font-size: 2rem;
 }
 
 section {
@@ -68,9 +81,57 @@ img {
     max-width: 100%;
 }
 
+a, button, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+    outline: 3px solid #b89d72 !important;
+    outline-offset: 5px;
+}
+
 ::selection {
     background: var(--bronce);
-    color: white;
+    color: var(--negro);
+}
+
+.subtitulo {
+    color: #78674e;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.fondo-oscuro {
+    background: var(--olivo);
+    color: var(--marfil);
+}
+
+.fondo-oscuro .subtitulo,
+.hero .subtitulo {
+    color: var(--arena);
+}
+
+.linea {
+    width: 65px;
+    height: 1px;
+    background: var(--bronce);
+    margin: 28px auto;
+}
+
+.saltar {
+    position: fixed;
+    top: -100px;
+    left: 15px;
+    padding: 12px;
+    background: var(--marfil);
+    color: var(--negro);
+    z-index: 2000;
+}
+
+.saltar:focus {
+    top: 10px;
 }
 
 /* NAVEGACIÓN */
@@ -79,26 +140,29 @@ img {
     background: #171916f5;
     backdrop-filter: blur(15px);
     border-bottom: 1px solid #96836544;
-    padding: 18px 0;
+    padding: 15px 0;
 }
 
 .navbar-brand {
-    font-family: "Cormorant Garamond", serif;
+    font-family: "Cormorant Garamond", Georgia, serif;
     color: var(--marfil) !important;
     font-size: 30px;
     letter-spacing: 5px;
 }
 
 .navbar .nav-link {
-    color: var(--marfil) !important;
+    color: var(--marfil);
     font-size: 11px;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    margin: 0 10px;
+    margin: 0 5px;
+    border-bottom: 1px solid transparent;
 }
 
-.navbar .nav-link:hover {
-    color: #c5b59a !important;
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--arena);
+    border-bottom-color: var(--bronce);
 }
 
 .offcanvas {
@@ -113,25 +177,33 @@ img {
     letter-spacing: 2px;
 }
 
+.marca-lateral {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    letter-spacing: 4px;
+}
+
 /* PORTADA */
 
 .hero {
+    position: relative;
     min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     color: var(--marfil);
-    padding: 110px 20px 50px;
-
+    padding: 120px 20px 60px;
     background:
         linear-gradient(
             90deg,
-            rgba(17,19,15,.78),
-            rgba(17,19,15,.45)
+            rgba(17,19,15,.82),
+            rgba(17,19,15,.48)
         ),
+        url("img/portada.jpg"),
         url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&auto=format&fit=crop");
-
+    background-color: var(--negro);
     background-position: center;
     background-size: cover;
 }
@@ -139,34 +211,21 @@ img {
 .hero h1 {
     font-size: clamp(55px, 11vw, 140px);
     letter-spacing: 6px;
-    animation: aparecer 1.5s ease;
+    animation: aparecer 1.4s ease;
 }
 
 .hero p {
-    font-family: "Cormorant Garamond", serif;
-    font-size: 28px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 30px;
     font-style: italic;
     color: #e2dbce;
 }
 
-.subtitulo {
-    color: #78674e;
-    text-transform: uppercase;
-    letter-spacing: 4px;
+.nota-academica {
     font-size: 11px;
-    font-weight: 500;
-}
-
-.hero .subtitulo,
-.fondo-oscuro .subtitulo {
-    color: #b9a98d;
-}
-
-.linea {
-    width: 65px;
-    height: 1px;
-    background: var(--bronce);
-    margin: 28px auto;
+    letter-spacing: 2px;
+    color: #d4c9b6;
+    text-transform: uppercase;
 }
 
 /* BOTONES */
@@ -177,18 +236,21 @@ img {
     color: var(--texto);
     border: 1px solid var(--bronce);
     border-radius: 0;
-    padding: 15px 28px;
+    padding: 13px 24px;
+    font-family: "Jost", sans-serif;
     font-size: 11px;
     font-weight: 500;
     text-transform: uppercase;
-    letter-spacing: 2px;
-    transition: .35s;
+    letter-spacing: 1.8px;
+    transition: background .3s, color .3s;
     text-decoration: none;
+    cursor: pointer;
 }
 
 .hero .btn-bronce,
 .navbar .btn-bronce,
-.fondo-oscuro .btn-bronce {
+.fondo-oscuro .btn-bronce,
+footer .btn-bronce {
     color: var(--marfil);
 }
 
@@ -197,7 +259,7 @@ img {
     color: var(--negro);
 }
 
-/* NOSOTROS */
+/* IMÁGENES */
 
 .foto-nosotros {
     width: 100%;
@@ -206,8 +268,8 @@ img {
     filter: saturate(.65);
 }
 
-.fondo-oscuro {
-    background: var(--olivo);
+.imagen-no-disponible {
+    background: var(--madera);
     color: var(--marfil);
 }
 
@@ -226,7 +288,7 @@ img {
 
 .nav-pills .nav-link.active {
     background: transparent;
-    color: #d1c1a5;
+    color: #e3d4ba;
     border-bottom: 1px solid var(--bronce);
 }
 
@@ -244,8 +306,8 @@ img {
     width: 100%;
     height: 280px;
     object-fit: cover;
-    filter: saturate(.65) brightness(.88);
-    transition: .6s;
+    filter: saturate(.65) brightness(.9);
+    transition: filter .5s, transform .5s;
 }
 
 .platillo:hover img {
@@ -254,6 +316,9 @@ img {
 }
 
 .platillo .card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     padding: 25px 5px;
 }
 
@@ -262,8 +327,75 @@ img {
 }
 
 .platillo p {
-    color: #c4bfb3;
+    color: #d1cbbf;
     font-size: 14px;
+}
+
+.platillo .btn-bronce {
+    margin-top: auto;
+}
+
+.etiqueta {
+    display: inline-block;
+    border: 1px solid #96836588;
+    color: #e0d4c0;
+    padding: 3px 10px;
+    margin-bottom: 15px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* CARRITO */
+
+.carrito {
+    max-width: 850px;
+    margin: 60px auto 0;
+    border: 1px solid #96836566;
+    background: #22251f;
+    padding: 35px;
+}
+
+.carrito-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.contador {
+    min-width: 30px;
+    height: 30px;
+    padding: 0 7px;
+    border: 1px solid var(--bronce);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+}
+
+.carrito-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #96836544;
+}
+
+.control-cantidad {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.control-cantidad button {
+    width: 34px;
+    height: 34px;
+    background: transparent;
+    color: var(--marfil);
+    border: 1px solid var(--bronce);
 }
 
 /* GALERÍA */
@@ -271,7 +403,7 @@ img {
 .carousel-item img {
     height: 580px;
     object-fit: cover;
-    filter: saturate(.65) brightness(.7);
+    filter: saturate(.65) brightness(.72);
 }
 
 .carousel-caption {
@@ -293,7 +425,7 @@ img {
 
 .numero {
     font-family: "Cormorant Garamond", serif;
-    color: #b9a98d;
+    color: var(--arena);
     font-size: 50px;
 }
 
@@ -307,6 +439,18 @@ img {
 
 .sucursal h3 {
     font-size: 38px;
+}
+
+.sucursal p {
+    font-size: 14px;
+}
+
+.mapa {
+    width: 100%;
+    height: 230px;
+    border: 0;
+    filter: saturate(.65);
+    margin: 15px 0;
 }
 
 /* FORMULARIO */
@@ -337,21 +481,34 @@ img {
 .form-select:focus {
     background: var(--marfil);
     border-color: var(--bronce);
-    box-shadow: none;
+    box-shadow: 0 0 0 3px #96836544;
 }
 
 .form-check-input:checked {
-    background-color: var(--bronce);
-    border-color: var(--bronce);
+    background-color: #78674e;
+    border-color: #78674e;
 }
 
-/* MODAL */
+.invalid-feedback {
+    color: #ffb9b9;
+}
+
+.formulario a {
+    color: var(--arena);
+}
+
+/* MODALES */
 
 .modal-content {
     background: var(--marfil);
     color: var(--texto);
     border: 1px solid var(--bronce);
     border-radius: 0;
+}
+
+.modal-header,
+.modal-footer {
+    border-color: #96836544;
 }
 
 /* PREGUNTAS FRECUENTES */
@@ -379,13 +536,43 @@ img {
     box-shadow: none;
 }
 
-/* PIE DE PÁGINA */
+/* CONTACTO */
+
+.contacto {
+    border-top: 1px solid #96836555;
+    padding: 30px 15px;
+    height: 100%;
+}
+
+.contacto i {
+    font-size: 30px;
+    color: var(--arena);
+}
+
+.contacto a {
+    color: var(--marfil);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+/* PRIVACIDAD */
+
+#privacidad {
+    background: #e6e0d5;
+    padding: 65px 0;
+}
+
+#privacidad p {
+    max-width: 850px;
+}
+
+/* FOOTER */
 
 footer {
     background: var(--negro);
     color: #c7c1b5;
     text-align: center;
-    padding: 80px 20px;
+    padding: 75px 20px;
     border-top: 1px solid #96836544;
 }
 
@@ -395,8 +582,12 @@ footer h2 {
 }
 
 footer a {
-    color: #b9a98d;
+    color: var(--arena);
     text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
 }
 
 .monograma {
@@ -412,6 +603,12 @@ footer a {
     margin-bottom: 25px;
 }
 
+.frase-footer {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    font-style: italic;
+}
+
 /* ANIMACIONES */
 
 @keyframes aparecer {
@@ -419,7 +616,6 @@ footer a {
         opacity: 0;
         transform: translateY(20px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -433,7 +629,7 @@ footer a {
 .js-activo .revelar {
     opacity: 0;
     transform: translateY(15px);
-    transition: opacity 1s, transform 1s;
+    transition: opacity .9s, transform .9s;
 }
 
 .js-activo .revelar.visible {
@@ -451,7 +647,6 @@ footer a {
     background: var(--olivo);
     color: var(--marfil);
     border: 1px solid var(--bronce);
-    display: none;
     cursor: pointer;
 }
 
@@ -470,7 +665,6 @@ footer a {
 /* RESPONSIVE */
 
 @media (max-width: 768px) {
-
     section {
         padding: 65px 0;
     }
@@ -480,7 +674,7 @@ footer a {
     }
 
     .hero p {
-        font-size: 22px;
+        font-size: 23px;
     }
 
     .navbar-brand {
@@ -500,7 +694,8 @@ footer a {
         font-size: 28px;
     }
 
-    .formulario {
+    .formulario,
+    .carrito {
         padding: 22px;
     }
 
@@ -508,35 +703,48 @@ footer a {
         height: 260px;
     }
 
+    .nav-pills .nav-link {
+        padding: 10px 12px;
+        font-size: 10px;
+    }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* ACCESIBILIDAD DE MOVIMIENTO */
 
+@media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
 
-    .hero h1 {
-        animation: none;
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
 
     .js-activo .revelar {
         opacity: 1;
         transform: none;
-        transition: none;
     }
-
 }
 
 </style>
-
 </head>
 
-<body>
+<body data-bs-spy="scroll"
+      data-bs-target="#navegacion"
+      data-bs-root-margin="0px 0px -35%"
+      data-bs-smooth-scroll="false"
+      tabindex="0">
 
-<!-- BARRA DE NAVEGACIÓN -->
+<a href="#contenidoPrincipal" class="saltar">
+    Saltar al contenido
+</a>
 
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<!-- NAVEGACIÓN -->
+
+<nav id="navegacion"
+     class="navbar navbar-expand-lg navbar-dark fixed-top"
+     aria-label="Navegación principal">
 
     <div class="container">
 
@@ -548,6 +756,7 @@ footer a {
                 type="button"
                 data-bs-toggle="offcanvas"
                 data-bs-target="#menuLateral"
+                aria-controls="menuLateral"
                 aria-label="Abrir menú">
 
             <span class="navbar-toggler-icon"></span>
@@ -578,7 +787,19 @@ footer a {
                     <a class="nav-link" href="#sucursales">Sucursales</a>
                 </li>
 
-                <li class="nav-item ms-3">
+                <li class="nav-item">
+                    <a class="nav-link" href="#contacto">Contacto</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#carrito"
+                       aria-label="Ver selección gastronómica">
+                        <i class="bi bi-bag" aria-hidden="true"></i>
+                        <span id="contadorNav">0</span>
+                    </a>
+                </li>
+
+                <li class="nav-item ms-2">
                     <a class="btn-bronce" href="#reservaciones">
                         Reservar
                     </a>
@@ -592,32 +813,41 @@ footer a {
 
 </nav>
 
-<!-- MENÚ PARA CELULARES -->
+<!-- MENÚ LATERAL -->
 
 <div class="offcanvas offcanvas-end"
      tabindex="-1"
-     id="menuLateral">
+     id="menuLateral"
+     aria-labelledby="tituloMenuLateral">
 
     <div class="offcanvas-header">
 
-        <h3>PORFIRIO'S</h3>
+        <div class="marca-lateral" id="tituloMenuLateral">
+            PORFIRIO'S
+        </div>
 
         <button type="button"
                 class="btn-close btn-close-white"
                 data-bs-dismiss="offcanvas"
-                aria-label="Cerrar">
+                aria-label="Cerrar menú">
         </button>
 
     </div>
 
     <div class="offcanvas-body">
 
-        <a class="nav-link" href="#inicio">Inicio</a>
-        <a class="nav-link" href="#nosotros">Esencia</a>
-        <a class="nav-link" href="#menu">Carta</a>
-        <a class="nav-link" href="#galeria">Galería</a>
-        <a class="nav-link" href="#sucursales">Sucursales</a>
-        <a class="nav-link" href="#reservaciones">Reservaciones</a>
+        <nav aria-label="Navegación móvil">
+
+            <a class="nav-link" href="#inicio">Inicio</a>
+            <a class="nav-link" href="#nosotros">Esencia</a>
+            <a class="nav-link" href="#menu">Carta</a>
+            <a class="nav-link" href="#galeria">Galería</a>
+            <a class="nav-link" href="#sucursales">Sucursales</a>
+            <a class="nav-link" href="#carrito">Mi selección</a>
+            <a class="nav-link" href="#reservaciones">Reservaciones</a>
+            <a class="nav-link" href="#contacto">Contacto</a>
+
+        </nav>
 
     </div>
 
@@ -637,9 +867,7 @@ footer a {
 
         <div class="linea"></div>
 
-        <p>
-            El carácter de México, servido a la mesa.
-        </p>
+        <p>El carácter de México, servido a la mesa.</p>
 
         <a href="#menu" class="btn-bronce m-2">
             Descubrir la carta
@@ -649,11 +877,15 @@ footer a {
             Nuestra esencia
         </a>
 
+        <div class="nota-academica mt-5">
+            Proyecto académico · Sitio no oficial
+        </div>
+
     </div>
 
 </header>
 
-<main>
+<main id="contenidoPrincipal">
 
 <!-- NOSOTROS -->
 
@@ -666,9 +898,13 @@ footer a {
             <div class="col-lg-6">
 
                 <img class="foto-nosotros"
-                     src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1000&auto=format&fit=crop"
-                     alt="Interior elegante de restaurante, imagen ilustrativa"
-                     loading="lazy">
+                     src="img/restaurante.jpg"
+                     data-fallback="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1000&auto=format&fit=crop"
+                     alt="Interior de restaurante con mobiliario elegante"
+                     width="1000"
+                     height="1000"
+                     loading="lazy"
+                     decoding="async">
 
             </div>
 
@@ -706,11 +942,9 @@ footer a {
 
                 <a href="https://porfirios.com.mx/"
                    target="_blank"
-                   rel="noopener"
+                   rel="noopener noreferrer"
                    class="btn-bronce">
-
                     Conocer más
-
                 </a>
 
             </div>
@@ -721,7 +955,7 @@ footer a {
 
 </section>
 
-<!-- MENÚ GASTRONÓMICO -->
+<!-- MENÚ -->
 
 <section id="menu" class="fondo-oscuro">
 
@@ -739,35 +973,90 @@ footer a {
 
             <div class="linea"></div>
 
-            <p>
-                Sabores que conservan su identidad.
-            </p>
+            <p>Sabores que conservan su identidad.</p>
 
         </div>
 
         <ul class="nav nav-pills justify-content-center mb-5"
             id="categorias"
-            role="tablist">
+            role="tablist"
+            aria-label="Categorías gastronómicas">
         </ul>
 
         <div class="tab-content" id="contenidoMenu"></div>
 
+        <noscript>
+            Activa JavaScript para visualizar el menú interactivo.
+        </noscript>
+
         <div class="text-center mt-5">
 
             <p class="small">
-                Selección gastronómica ilustrativa.
-                Consulta la carta oficial para conocer
-                platillos, precios y disponibilidad.
+                Menú ilustrativo de este proyecto.
+                Los platillos, ingredientes y etiquetas no
+                representan una carta oficial ni información
+                certificada sobre alérgenos.
             </p>
 
             <a href="https://porfirios.com.mx/"
                target="_blank"
-               rel="noopener"
+               rel="noopener noreferrer"
                class="btn-bronce">
-
-                Consultar carta oficial
-
+                Consultar sitio y carta oficial
+                <i class="bi bi-arrow-up-right ms-2"
+                   aria-hidden="true"></i>
             </a>
+
+        </div>
+
+        <!-- CARRITO SIMULADO -->
+
+        <div id="carrito" class="carrito">
+
+            <div class="carrito-titulo">
+
+                <h3>
+                    <i class="bi bi-bag me-2"
+                       aria-hidden="true"></i>
+                    Mi selección
+                </h3>
+
+                <span id="contadorCarrito"
+                      class="contador"
+                      aria-label="Cantidad de platillos">
+                    0
+                </span>
+
+            </div>
+
+            <p class="small">
+                Crea una selección gastronómica de demostración.
+                No se generan pedidos ni cobros reales.
+            </p>
+
+            <div id="estadoCarrito"
+                 class="visually-hidden"
+                 role="status"
+                 aria-live="polite">
+            </div>
+
+            <div id="listaCarrito"></div>
+
+            <div class="d-flex flex-wrap gap-3 mt-4">
+
+                <button type="button"
+                        id="vaciarCarrito"
+                        class="btn-bronce">
+                    Vaciar selección
+                </button>
+
+                <button type="button"
+                        id="confirmarCarrito"
+                        class="btn-bronce">
+                    Simular pedido
+                </button>
+
+            </div>
 
         </div>
 
@@ -797,7 +1086,7 @@ footer a {
 
         <div id="galeriaRestaurante"
              class="carousel slide carousel-fade"
-             data-bs-ride="carousel">
+             aria-label="Galería gastronómica">
 
             <div class="carousel-indicators">
 
@@ -827,9 +1116,14 @@ footer a {
 
                 <div class="carousel-item active">
 
-                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&auto=format&fit=crop"
+                    <img src="img/galeria-01.jpg"
+                         data-fallback="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1600&auto=format&fit=crop"
                          class="d-block w-100"
-                         alt="Ambiente elegante ilustrativo">
+                         alt="Salón de restaurante con iluminación cálida"
+                         width="1600"
+                         height="900"
+                         loading="lazy"
+                         decoding="async">
 
                     <div class="carousel-caption">
 
@@ -843,9 +1137,14 @@ footer a {
 
                 <div class="carousel-item">
 
-                    <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=1600&auto=format&fit=crop"
+                    <img src="img/galeria-02.jpg"
+                         data-fallback="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&auto=format&fit=crop"
                          class="d-block w-100"
-                         alt="Gastronomía mexicana ilustrativa">
+                         alt="Platillo de presentación gastronómica cuidada"
+                         width="1600"
+                         height="900"
+                         loading="lazy"
+                         decoding="async">
 
                     <div class="carousel-caption">
 
@@ -859,9 +1158,14 @@ footer a {
 
                 <div class="carousel-item">
 
-                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=1600&auto=format&fit=crop"
+                    <img src="img/galeria-03.jpg"
+                         data-fallback="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1600&auto=format&fit=crop"
                          class="d-block w-100"
-                         alt="Presentación gastronómica ilustrativa">
+                         alt="Espacio gastronómico con mesas y decoración"
+                         width="1600"
+                         height="900"
+                         loading="lazy"
+                         decoding="async">
 
                     <div class="carousel-caption">
 
@@ -879,9 +1183,10 @@ footer a {
                     type="button"
                     data-bs-target="#galeriaRestaurante"
                     data-bs-slide="prev"
-                    aria-label="Anterior">
+                    aria-label="Imagen anterior">
 
-                <span class="carousel-control-prev-icon"></span>
+                <span class="carousel-control-prev-icon"
+                      aria-hidden="true"></span>
 
             </button>
 
@@ -889,17 +1194,30 @@ footer a {
                     type="button"
                     data-bs-target="#galeriaRestaurante"
                     data-bs-slide="next"
-                    aria-label="Siguiente">
+                    aria-label="Imagen siguiente">
 
-                <span class="carousel-control-next-icon"></span>
+                <span class="carousel-control-next-icon"
+                      aria-hidden="true"></span>
 
             </button>
 
         </div>
 
-        <p class="text-center small mt-3">
-            Fotografías ambientales y gastronómicas ilustrativas.
-        </p>
+        <div class="text-center mt-4">
+
+            <button type="button"
+                    id="controlCarrusel"
+                    class="btn-bronce"
+                    aria-controls="galeriaRestaurante">
+                Pausar galería
+            </button>
+
+            <p class="small mt-3">
+                Fotografías ambientales y gastronómicas
+                ilustrativas, no necesariamente del restaurante.
+            </p>
+
+        </div>
 
     </div>
 
@@ -907,7 +1225,7 @@ footer a {
 
 <!-- EXPERIENCIA -->
 
-<section class="fondo-oscuro">
+<section id="experiencia" class="fondo-oscuro">
 
     <div class="container revelar">
 
@@ -929,7 +1247,7 @@ footer a {
 
             <div class="col-md-4">
 
-                <div class="experiencia">
+                <article class="experiencia">
 
                     <div class="numero">01</div>
 
@@ -940,13 +1258,13 @@ footer a {
                         la identidad de México.
                     </p>
 
-                </div>
+                </article>
 
             </div>
 
             <div class="col-md-4">
 
-                <div class="experiencia">
+                <article class="experiencia">
 
                     <div class="numero">02</div>
 
@@ -957,13 +1275,13 @@ footer a {
                         reside en los pequeños detalles.
                     </p>
 
-                </div>
+                </article>
 
             </div>
 
             <div class="col-md-4">
 
-                <div class="experiencia">
+                <article class="experiencia">
 
                     <div class="numero">03</div>
 
@@ -974,7 +1292,7 @@ footer a {
                         de nuestras raíces gastronómicas.
                     </p>
 
-                </div>
+                </article>
 
             </div>
 
@@ -1004,82 +1322,12 @@ footer a {
 
         </div>
 
-        <div class="row g-4">
-
-            <div class="col-md-4">
-
-                <div class="sucursal">
-
-                    <span class="subtitulo">Quintana Roo</span>
-
-                    <h3>Cancún</h3>
-
-                    <p>Zona Hotelera</p>
-
-                    <a class="btn-bronce"
-                       href="https://www.google.com/maps/search/?api=1&query=Porfirios+Cancun"
-                       target="_blank"
-                       rel="noopener">
-
-                        Ver ubicación
-
-                    </a>
-
-                </div>
-
-            </div>
-
-            <div class="col-md-4">
-
-                <div class="sucursal">
-
-                    <span class="subtitulo">Quintana Roo</span>
-
-                    <h3>Playa del Carmen</h3>
-
-                    <p>Quinta Avenida</p>
-
-                    <a class="btn-bronce"
-                       href="https://www.google.com/maps/search/?api=1&query=Porfirios+Playa+del+Carmen"
-                       target="_blank"
-                       rel="noopener">
-
-                        Ver ubicación
-
-                    </a>
-
-                </div>
-
-            </div>
-
-            <div class="col-md-4">
-
-                <div class="sucursal">
-
-                    <span class="subtitulo">Ciudad de México</span>
-
-                    <h3>Polanco</h3>
-
-                    <p>Zona de Polanco</p>
-
-                    <a class="btn-bronce"
-                       href="https://www.google.com/maps/search/?api=1&query=Porfirios+Polanco"
-                       target="_blank"
-                       rel="noopener">
-
-                        Ver ubicación
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
+        <div class="row g-4" id="listaSucursales"></div>
 
         <p class="text-center small mt-4">
-            Consulta el sitio oficial para confirmar
-            las sucursales activas, horarios y direcciones.
+            Consulta los perfiles oficiales de cada establecimiento
+            para confirmar dirección exacta, horarios,
+            teléfonos y disponibilidad.
         </p>
 
     </div>
@@ -1111,7 +1359,10 @@ footer a {
 
         </div>
 
-        <form id="formReserva" class="formulario">
+        <form id="formReserva"
+              class="formulario"
+              autocomplete="off"
+              novalidate>
 
             <div class="row g-4">
 
@@ -1125,7 +1376,15 @@ footer a {
                            class="form-control"
                            id="nombre"
                            placeholder="Nombre ficticio"
+                           minlength="2"
+                           maxlength="80"
+                           pattern=".*\S.*"
+                           aria-describedby="errorNombre"
                            required>
+
+                    <div class="invalid-feedback" id="errorNombre">
+                        Escribe un nombre ficticio válido.
+                    </div>
 
                 </div>
 
@@ -1139,7 +1398,12 @@ footer a {
                            class="form-control"
                            id="correo"
                            placeholder="ejemplo@example.com"
+                           aria-describedby="errorCorreo"
                            required>
+
+                    <div class="invalid-feedback" id="errorCorreo">
+                        Escribe un correo de ejemplo válido.
+                    </div>
 
                 </div>
 
@@ -1151,6 +1415,7 @@ footer a {
 
                     <select class="form-select"
                             id="sucursal"
+                            aria-describedby="errorSucursal"
                             required>
 
                         <option value="">Seleccionar sucursal</option>
@@ -1159,6 +1424,10 @@ footer a {
                         <option>Polanco</option>
 
                     </select>
+
+                    <div class="invalid-feedback" id="errorSucursal">
+                        Selecciona una sucursal.
+                    </div>
 
                 </div>
 
@@ -1170,6 +1439,7 @@ footer a {
 
                     <select class="form-select"
                             id="personas"
+                            aria-describedby="errorPersonas"
                             required>
 
                         <option value="">Seleccionar</option>
@@ -1183,6 +1453,10 @@ footer a {
 
                     </select>
 
+                    <div class="invalid-feedback" id="errorPersonas">
+                        Selecciona el número de personas.
+                    </div>
+
                 </div>
 
                 <div class="col-md-6">
@@ -1194,7 +1468,12 @@ footer a {
                     <input type="date"
                            class="form-control"
                            id="fecha"
+                           aria-describedby="errorFecha"
                            required>
+
+                    <div class="invalid-feedback" id="errorFecha">
+                        Selecciona la fecha de hoy o una posterior.
+                    </div>
 
                 </div>
 
@@ -1207,15 +1486,20 @@ footer a {
                     <input type="time"
                            class="form-control"
                            id="hora"
+                           aria-describedby="errorHora"
                            required>
+
+                    <div class="invalid-feedback" id="errorHora">
+                        Selecciona una hora válida y futura.
+                    </div>
 
                 </div>
 
-                <div class="col-12">
+                <fieldset class="col-12">
 
-                    <label class="form-label">
+                    <legend class="form-label">
                         Motivo de la visita
-                    </label>
+                    </legend>
 
                     <div class="form-check">
 
@@ -1226,7 +1510,8 @@ footer a {
                                value="Comida familiar"
                                checked>
 
-                        <label class="form-check-label" for="familiar">
+                        <label class="form-check-label"
+                               for="familiar">
                             Comida familiar
                         </label>
 
@@ -1240,7 +1525,8 @@ footer a {
                                id="cumpleanos"
                                value="Cumpleaños">
 
-                        <label class="form-check-label" for="cumpleanos">
+                        <label class="form-check-label"
+                               for="cumpleanos">
                             Cumpleaños
                         </label>
 
@@ -1254,13 +1540,14 @@ footer a {
                                id="especial"
                                value="Ocasión especial">
 
-                        <label class="form-check-label" for="especial">
+                        <label class="form-check-label"
+                               for="especial">
                             Ocasión especial
                         </label>
 
                     </div>
 
-                </div>
+                </fieldset>
 
                 <div class="col-12">
 
@@ -1271,7 +1558,8 @@ footer a {
                     <textarea class="form-control"
                               id="comentarios"
                               rows="4"
-                              placeholder="Comentarios de ejemplo"></textarea>
+                              maxlength="300"
+                              placeholder="Comentarios ficticios"></textarea>
 
                 </div>
 
@@ -1282,14 +1570,25 @@ footer a {
                         <input type="checkbox"
                                class="form-check-input"
                                id="aceptar"
+                               aria-describedby="errorAceptar"
                                required>
 
-                        <label class="form-check-label" for="aceptar">
-                            Entiendo que este formulario es
-                            una simulación académica.
+                        <label class="form-check-label"
+                               for="aceptar">
+                            Entiendo que este formulario es una
+                            simulación académica y he leído el
+                            aviso de privacidad.
                         </label>
 
+                        <div class="invalid-feedback" id="errorAceptar">
+                            Debes aceptar las condiciones de la simulación.
+                        </div>
+
                     </div>
+
+                    <a href="#privacidad" class="small">
+                        Leer aviso de privacidad
+                    </a>
 
                 </div>
 
@@ -1308,71 +1607,6 @@ footer a {
     </div>
 
 </section>
-
-<!-- VENTANA DE CONFIRMACIÓN -->
-
-<div class="modal fade"
-     id="confirmacion"
-     tabindex="-1"
-     aria-labelledby="tituloConfirmacion">
-
-    <div class="modal-dialog modal-dialog-centered">
-
-        <div class="modal-content">
-
-            <div class="modal-header">
-
-                <h3 class="modal-title" id="tituloConfirmacion">
-                    Solicitud de demostración
-                </h3>
-
-                <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal"
-                        aria-label="Cerrar">
-                </button>
-
-            </div>
-
-            <div class="modal-body">
-
-                <p id="mensajeReserva"></p>
-
-                <div class="alert alert-warning">
-
-                    Esta solicitud es una simulación.
-                    No se enviaron datos al restaurante.
-
-                </div>
-
-            </div>
-
-            <div class="modal-footer">
-
-                <button type="button"
-                        class="btn-bronce"
-                        data-bs-dismiss="modal">
-
-                    Cerrar
-
-                </button>
-
-                <a href="https://porfirios.com.mx/"
-                   target="_blank"
-                   rel="noopener"
-                   class="btn-bronce">
-
-                    Sitio oficial
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
 
 <!-- PREGUNTAS FRECUENTES -->
 
@@ -1398,11 +1632,14 @@ footer a {
 
             <div class="accordion-item">
 
-                <h3 class="accordion-header">
+                <h3 class="accordion-header" id="pregunta1">
 
                     <button class="accordion-button"
+                            type="button"
                             data-bs-toggle="collapse"
-                            data-bs-target="#respuesta1">
+                            data-bs-target="#respuesta1"
+                            aria-expanded="true"
+                            aria-controls="respuesta1">
 
                         ¿Qué tipo de cocina ofrece Porfirio's?
 
@@ -1412,13 +1649,12 @@ footer a {
 
                 <div id="respuesta1"
                      class="accordion-collapse collapse show"
+                     aria-labelledby="pregunta1"
                      data-bs-parent="#preguntasFrecuentes">
 
                     <div class="accordion-body">
-
                         Cocina mexicana contemporánea,
                         inspirada en recetas y sabores tradicionales.
-
                     </div>
 
                 </div>
@@ -1427,11 +1663,14 @@ footer a {
 
             <div class="accordion-item">
 
-                <h3 class="accordion-header">
+                <h3 class="accordion-header" id="pregunta2">
 
                     <button class="accordion-button collapsed"
+                            type="button"
                             data-bs-toggle="collapse"
-                            data-bs-target="#respuesta2">
+                            data-bs-target="#respuesta2"
+                            aria-expanded="false"
+                            aria-controls="respuesta2">
 
                         ¿Dónde puedo consultar los precios?
 
@@ -1441,13 +1680,12 @@ footer a {
 
                 <div id="respuesta2"
                      class="accordion-collapse collapse"
+                     aria-labelledby="pregunta2"
                      data-bs-parent="#preguntasFrecuentes">
 
                     <div class="accordion-body">
-
-                        Los precios y la disponibilidad
-                        deben consultarse en la carta oficial.
-
+                        Los precios y la disponibilidad deben
+                        consultarse en la carta oficial.
                     </div>
 
                 </div>
@@ -1456,11 +1694,14 @@ footer a {
 
             <div class="accordion-item">
 
-                <h3 class="accordion-header">
+                <h3 class="accordion-header" id="pregunta3">
 
                     <button class="accordion-button collapsed"
+                            type="button"
                             data-bs-toggle="collapse"
-                            data-bs-target="#respuesta3">
+                            data-bs-target="#respuesta3"
+                            aria-expanded="false"
+                            aria-controls="respuesta3">
 
                         ¿Puedo celebrar una ocasión especial?
 
@@ -1470,13 +1711,12 @@ footer a {
 
                 <div id="respuesta3"
                      class="accordion-collapse collapse"
+                     aria-labelledby="pregunta3"
                      data-bs-parent="#preguntasFrecuentes">
 
                     <div class="accordion-body">
-
                         Consulta directamente con la sucursal
                         las opciones disponibles para celebraciones.
-
                     </div>
 
                 </div>
@@ -1485,11 +1725,14 @@ footer a {
 
             <div class="accordion-item">
 
-                <h3 class="accordion-header">
+                <h3 class="accordion-header" id="pregunta4">
 
                     <button class="accordion-button collapsed"
+                            type="button"
                             data-bs-toggle="collapse"
-                            data-bs-target="#respuesta4">
+                            data-bs-target="#respuesta4"
+                            aria-expanded="false"
+                            aria-controls="respuesta4">
 
                         ¿Esta página realiza reservaciones reales?
 
@@ -1499,14 +1742,46 @@ footer a {
 
                 <div id="respuesta4"
                      class="accordion-collapse collapse"
+                     aria-labelledby="pregunta4"
                      data-bs-parent="#preguntasFrecuentes">
 
                     <div class="accordion-body">
-
                         No. Esta página es un proyecto académico.
                         Para realizar una reservación real,
                         visita el sitio oficial del restaurante.
+                    </div>
 
+                </div>
+
+            </div>
+
+            <div class="accordion-item">
+
+                <h3 class="accordion-header" id="pregunta5">
+
+                    <button class="accordion-button collapsed"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#respuesta5"
+                            aria-expanded="false"
+                            aria-controls="respuesta5">
+
+                        ¿Cómo funciona mi selección gastronómica?
+
+                    </button>
+
+                </h3>
+
+                <div id="respuesta5"
+                     class="accordion-collapse collapse"
+                     aria-labelledby="pregunta5"
+                     data-bs-parent="#preguntasFrecuentes">
+
+                    <div class="accordion-body">
+                        Puedes agregar, eliminar y modificar la
+                        cantidad de platillos. Es una demostración
+                        de programación en JavaScript que no
+                        genera compras ni pedidos reales.
                     </div>
 
                 </div>
@@ -1519,37 +1794,319 @@ footer a {
 
 </section>
 
+<!-- CONTACTO -->
+
+<section id="contacto" class="fondo-oscuro">
+
+    <div class="container revelar">
+
+        <div class="text-center mb-5">
+
+            <span class="subtitulo">
+                08 — Mantengamos el contacto
+            </span>
+
+            <h2 class="mt-3">
+                Siempre cerca de usted.
+            </h2>
+
+            <div class="linea"></div>
+
+            <p>
+                Consulta los canales oficiales del restaurante.
+            </p>
+
+        </div>
+
+        <div class="row g-4 text-center">
+
+            <div class="col-md-3">
+
+                <div class="contacto">
+
+                    <i class="bi bi-globe" aria-hidden="true"></i>
+
+                    <h3 class="mt-3">Sitio web</h3>
+
+                    <a href="https://porfirios.com.mx/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Visitar sitio oficial
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="contacto">
+
+                    <i class="bi bi-instagram" aria-hidden="true"></i>
+
+                    <h3 class="mt-3">Instagram</h3>
+
+                    <a href="https://www.instagram.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Buscar Porfirio's
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="contacto">
+
+                    <i class="bi bi-facebook" aria-hidden="true"></i>
+
+                    <h3 class="mt-3">Facebook</h3>
+
+                    <a href="https://www.facebook.com/search/top/?q=Porfirios%20Restaurante"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Buscar restaurante
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="contacto">
+
+                    <i class="bi bi-telephone" aria-hidden="true"></i>
+
+                    <h3 class="mt-3">Teléfono</h3>
+
+                    <a href="#sucursales">
+                        Consultar sucursales
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="small text-center mt-4">
+            Confirma que los perfiles de redes sociales sean
+            oficiales antes de proporcionar información personal.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- AVISO DE PRIVACIDAD -->
+
+<section id="privacidad">
+
+    <div class="container">
+
+        <span class="subtitulo">
+            09 — Información legal
+        </span>
+
+        <h2 class="mt-3">
+            Aviso de privacidad.
+        </h2>
+
+        <div class="linea ms-0"></div>
+
+        <p>
+            Este sitio es un proyecto académico independiente
+            desarrollado con fines educativos. No representa
+            oficialmente a Porfirio's Restaurante ni a
+            Grupo Anderson's.
+        </p>
+
+        <p>
+            Los formularios y el carrito funcionan como
+            simulaciones dentro del navegador. No envían
+            los datos ingresados al restaurante, no utilizan
+            una base de datos de clientes, no procesan pagos
+            ni generan reservaciones reales.
+        </p>
+
+        <p>
+            Se solicita utilizar únicamente información ficticia.
+            La selección gastronómica permanece temporalmente
+            en la memoria de la página y se elimina al recargarla.
+        </p>
+
+        <p>
+            Los servicios externos de alojamiento, tipografías,
+            imágenes, bibliotecas y mapas pueden procesar
+            información técnica de navegación conforme a
+            sus propias políticas de privacidad.
+        </p>
+
+        <p>
+            Los enlaces externos dirigen a plataformas
+            independientes de este proyecto académico.
+        </p>
+
+    </div>
+
+</section>
+
 </main>
 
-<!-- PIE DE PÁGINA -->
+<!-- MODAL DE RESERVACIÓN -->
+
+<div class="modal fade"
+     id="confirmacion"
+     tabindex="-1"
+     aria-labelledby="tituloConfirmacion"
+     aria-describedby="mensajeReserva">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2 class="modal-title fs-3" id="tituloConfirmacion">
+                    Solicitud de demostración
+                </h2>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="text-center mb-3">
+
+                    <i class="bi bi-check-circle"
+                       style="font-size:45px;color:#78674e"
+                       aria-hidden="true"></i>
+
+                </div>
+
+                <p id="mensajeReserva"></p>
+
+                <div class="alert alert-secondary">
+                    Esta solicitud es una simulación.
+                    No se enviaron datos al restaurante.
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn-bronce"
+                        data-bs-dismiss="modal">
+                    Cerrar
+                </button>
+
+                <a href="https://porfirios.com.mx/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn-bronce">
+                    Sitio oficial
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MODAL DE PEDIDO -->
+
+<div class="modal fade"
+     id="modalPedido"
+     tabindex="-1"
+     aria-labelledby="tituloPedido">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2 class="modal-title fs-3" id="tituloPedido">
+                    Su selección gastronómica
+                </h2>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p id="mensajePedido"></p>
+
+                <ul id="resumenPedido"></ul>
+
+                <div class="alert alert-secondary">
+                    Pedido académico simulado.
+                    No se realizará ningún cargo ni envío.
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn-bronce"
+                        data-bs-dismiss="modal">
+                    Cerrar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
 
 <footer>
 
-    <div class="monograma">P</div>
+    <div class="monograma" aria-hidden="true">P</div>
 
     <h2>PORFIRIO'S</h2>
 
     <div class="linea"></div>
 
-    <p style="font-family: 'Cormorant Garamond', serif;
-              font-size: 25px;
-              font-style: italic;">
-
+    <p class="frase-footer">
         La distinción está en los detalles.
-
     </p>
 
-    <a href="https://porfirios.com.mx/"
-       target="_blank"
-       rel="noopener">
+    <div class="d-flex justify-content-center flex-wrap gap-4 my-4">
 
-        Sitio oficial
+        <a href="https://porfirios.com.mx/"
+           target="_blank"
+           rel="noopener noreferrer">
+            Sitio oficial
+        </a>
 
-    </a>
+        <a href="#contacto">Contacto</a>
 
-    <span class="mx-3">|</span>
+        <a href="#privacidad">Aviso de privacidad</a>
 
-    <a href="#inicio">Volver al inicio</a>
+        <a href="#inicio">Volver al inicio</a>
+
+    </div>
 
     <hr class="my-4">
 
@@ -1563,7 +2120,7 @@ footer a {
 
         <br>
 
-        Fotografías ilustrativas de Unsplash.
+        Fotografías ilustrativas. Recursos externos de Unsplash.
 
         <br>
 
@@ -1577,8 +2134,11 @@ footer a {
 
 </footer>
 
-<button id="volverArriba" aria-label="Volver arriba">
-    ↑
+<button id="volverArriba"
+        type="button"
+        aria-label="Volver arriba"
+        hidden>
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
 </button>
 
 <!-- BOOTSTRAP JAVASCRIPT -->
@@ -1587,7 +2147,11 @@ footer a {
 
 <script>
 
-/* INFORMACIÓN DEL MENÚ */
+"use strict";
+
+/* ========================================
+   1. INFORMACIÓN DEL MENÚ
+======================================== */
 
 const menu = {
 
@@ -1600,19 +2164,23 @@ const menu = {
             {
                 nombre: "Guacamole",
                 descripcion: "Aguacate fresco e ingredientes tradicionales mexicanos.",
-                foto: "1540189549336-e6e99c3679fe"
+                foto: "guacamole.jpg",
+                etiqueta: "Tradición mexicana"
             },
 
             {
                 nombre: "Quesabirria",
                 descripcion: "Tortillas, queso fundido y carne.",
-                foto: "1551504734-5ee1c4a1479b"
+                foto: "quesabirria.jpg",
+                etiqueta: "Especialidad"
             },
 
             {
                 nombre: "Ensalada fresca",
                 descripcion: "Una selección de vegetales y sabores naturales.",
-                foto: "1512621776951-a57141f2eefd"
+                foto: "ensalada.jpg",
+                respaldo: "1512621776951-a57141f2eefd",
+                etiqueta: "Vegetales"
             }
 
         ]
@@ -1628,19 +2196,22 @@ const menu = {
             {
                 nombre: "Tacos al pastor",
                 descripcion: "Carne marinada, piña, cebolla y cilantro.",
-                foto: "1551504734-5ee1c4a1479b"
+                foto: "tacos-pastor.jpg",
+                etiqueta: "Clásico mexicano"
             },
 
             {
                 nombre: "Tacos de rib eye",
                 descripcion: "Carne de res, tortillas y salsas mexicanas.",
-                foto: "1565299585323-38d6b0865b47"
+                foto: "tacos-ribeye.jpg",
+                etiqueta: "Corte de res"
             },
 
             {
                 nombre: "Tacos de barbacoa",
                 descripcion: "Una preparación inspirada en la tradición mexicana.",
-                foto: "1551504734-5ee1c4a1479b"
+                foto: "tacos-barbacoa.jpg",
+                etiqueta: "Cocina tradicional"
             }
 
         ]
@@ -1656,19 +2227,22 @@ const menu = {
             {
                 nombre: "Rib eye",
                 descripcion: "Corte de res preparado a la parrilla.",
-                foto: "1546833999-b9f581a1996d"
+                foto: "ribeye.jpg",
+                etiqueta: "Parrilla"
             },
 
             {
                 nombre: "Enmoladas",
                 descripcion: "Tortillas acompañadas de mole mexicano.",
-                foto: "1432139555190-58524dae6a55"
+                foto: "enmoladas.jpg",
+                etiqueta: "Tradición mexicana"
             },
 
             {
                 nombre: "Arrachera",
                 descripcion: "Carne a la parrilla con guarniciones mexicanas.",
-                foto: "1544025162-d76694265947"
+                foto: "arrachera.jpg",
+                etiqueta: "Parrilla"
             }
 
         ]
@@ -1684,19 +2258,23 @@ const menu = {
             {
                 nombre: "Flan tradicional",
                 descripcion: "Un clásico de textura suave y sabor a caramelo.",
-                foto: "1488477181946-6428a0291777"
+                foto: "flan.jpg",
+                etiqueta: "Clásico"
             },
 
             {
                 nombre: "Helados artesanales",
                 descripcion: "Una selección de sabores dulces y refrescantes.",
-                foto: "1563805042-7684c019e1cb"
+                foto: "helado.jpg",
+                respaldo: "1563805042-7684c019e1cb",
+                etiqueta: "Refrescante"
             },
 
             {
                 nombre: "Pastel de chocolate",
                 descripcion: "El último detalle de una gran experiencia.",
-                foto: "1578985545062-69928b1d9587"
+                foto: "pastel-chocolate.jpg",
+                etiqueta: "Chocolate"
             }
 
         ]
@@ -1712,19 +2290,23 @@ const menu = {
             {
                 nombre: "Aguas frescas",
                 descripcion: "Sabores tradicionales y refrescantes.",
-                foto: "1544145945-f90425340c7e"
+                foto: "aguas-frescas.jpg",
+                etiqueta: "Sin alcohol"
             },
 
             {
                 nombre: "Café",
                 descripcion: "Una bebida aromática para acompañar los postres.",
-                foto: "1509042239860-f550ce710b93"
+                foto: "cafe.jpg",
+                respaldo: "1509042239860-f550ce710b93",
+                etiqueta: "Bebida caliente"
             },
 
             {
                 nombre: "Limonada",
                 descripcion: "Una opción cítrica y refrescante.",
-                foto: "1544145945-f90425340c7e"
+                foto: "limonada.jpg",
+                etiqueta: "Sin alcohol"
             }
 
         ]
@@ -1733,24 +2315,140 @@ const menu = {
 
 };
 
-/* CREACIÓN DE LAS PESTAÑAS Y TARJETAS */
+/* ========================================
+   2. RESPALDO DE IMÁGENES
+======================================== */
+
+function imagenAlternativa(nombre) {
+
+    const escapar = texto => texto.replace(
+        /[&<>"']/g,
+        caracter => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&apos;"
+        })[caracter]
+    );
+
+    const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="800"
+             height="600"
+             viewBox="0 0 800 600">
+
+            <rect width="800"
+                  height="600"
+                  fill="#292d26"/>
+
+            <rect x="25"
+                  y="25"
+                  width="750"
+                  height="550"
+                  fill="none"
+                  stroke="#968365"
+                  stroke-width="1"/>
+
+            <text x="400"
+                  y="250"
+                  fill="#968365"
+                  font-family="Georgia"
+                  font-size="110"
+                  text-anchor="middle">P</text>
+
+            <text x="400"
+                  y="330"
+                  fill="#f0ece3"
+                  font-family="Georgia"
+                  font-size="28"
+                  text-anchor="middle">${escapar(nombre)}</text>
+
+            <text x="400"
+                  y="390"
+                  fill="#c5b59a"
+                  font-family="Arial"
+                  font-size="15"
+                  text-anchor="middle">Imagen pendiente</text>
+
+        </svg>
+    `;
+
+    return "data:image/svg+xml;charset=UTF-8," +
+           encodeURIComponent(svg);
+
+}
+
+function configurarImagenes() {
+
+    document.querySelectorAll("img").forEach(imagen => {
+
+        function recuperarImagen() {
+
+            if (
+                imagen.dataset.fallback &&
+                imagen.dataset.respaldoUsado !== "true"
+            ) {
+
+                imagen.dataset.respaldoUsado = "true";
+
+                imagen.src = imagen.dataset.fallback;
+
+                return;
+
+            }
+
+            imagen.removeEventListener(
+                "error",
+                recuperarImagen
+            );
+
+            imagen.src = imagenAlternativa(
+                imagen.alt || "Porfirio's"
+            );
+
+            imagen.classList.add("imagen-no-disponible");
+
+        }
+
+        imagen.addEventListener(
+            "error",
+            recuperarImagen
+        );
+
+        if (
+            imagen.complete &&
+            imagen.naturalWidth === 0
+        ) {
+            recuperarImagen();
+        }
+
+    });
+
+}
+
+/* ========================================
+   3. GENERACIÓN DE MENÚ Y PESTAÑAS
+======================================== */
 
 const categorias = document.getElementById("categorias");
 
 const contenidoMenu = document.getElementById("contenidoMenu");
 
+const todosPlatillos = new Map();
+
 Object.entries(menu).forEach(([id, categoria], indice) => {
 
-    categorias.innerHTML += `
+    categorias.insertAdjacentHTML("beforeend", `
 
         <li class="nav-item" role="presentation">
 
             <button class="nav-link ${indice === 0 ? "active" : ""}"
                     id="tab-${id}"
                     data-bs-toggle="pill"
-                    data-bs-target="#${id}"
+                    data-bs-target="#panel-${id}"
                     role="tab"
-                    aria-controls="${id}"
+                    aria-controls="panel-${id}"
                     aria-selected="${indice === 0}"
                     type="button">
 
@@ -1760,38 +2458,71 @@ Object.entries(menu).forEach(([id, categoria], indice) => {
 
         </li>
 
-    `;
+    `);
 
-    const tarjetas = categoria.platillos.map(platillo => `
+    const tarjetas = categoria.platillos.map((platillo, posicion) => {
 
-        <div class="col-md-4">
+        const clave = `${id}-${posicion}`;
 
-            <article class="card platillo">
+        todosPlatillos.set(clave, platillo);
 
-                <img src="https://images.unsplash.com/photo-${platillo.foto}?w=800&auto=format&fit=crop"
-                     alt="Fotografía ilustrativa de gastronomía"
-                     loading="lazy">
+        const respaldo = platillo.respaldo
+            ? `https://images.unsplash.com/photo-${platillo.respaldo}?w=800&h=600&fit=crop&auto=format`
+            : "";
 
-                <div class="card-body">
+        return `
 
-                    <h3>${platillo.nombre}</h3>
+            <div class="col-md-4">
 
-                    <p>${platillo.descripcion}</p>
+                <article class="card platillo">
 
-                </div>
+                    <img src="img/${platillo.foto}"
+                         data-fallback="${respaldo}"
+                         alt="${platillo.nombre}"
+                         width="800"
+                         height="600"
+                         loading="lazy"
+                         decoding="async">
 
-            </article>
+                    <div class="card-body">
 
-        </div>
+                        <span class="etiqueta">
+                            ${platillo.etiqueta}
+                        </span>
 
-    `).join("");
+                        <h3>${platillo.nombre}</h3>
 
-    contenidoMenu.innerHTML += `
+                        <p>${platillo.descripcion}</p>
+
+                        <button type="button"
+                                class="btn-bronce agregar"
+                                data-platillo="${clave}"
+                                aria-label="Agregar ${platillo.nombre} a mi selección">
+
+                            <i class="bi bi-plus-lg me-2"
+                               aria-hidden="true"></i>
+
+                            Agregar
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        `;
+
+    }).join("");
+
+    contenidoMenu.insertAdjacentHTML("beforeend", `
 
         <div class="tab-pane fade ${indice === 0 ? "show active" : ""}"
-             id="${id}"
+             id="panel-${id}"
              role="tabpanel"
-             aria-labelledby="tab-${id}">
+             aria-labelledby="tab-${id}"
+             tabindex="0">
 
             <div class="row g-4">
 
@@ -1801,18 +2532,576 @@ Object.entries(menu).forEach(([id, categoria], indice) => {
 
         </div>
 
-    `;
+    `);
 
 });
 
-/* AÑO AUTOMÁTICO */
+configurarImagenes();
 
-document.getElementById("anio").textContent =
-    new Date().getFullYear();
+/* ========================================
+   4. CARRITO INTERACTIVO
+======================================== */
 
-/* ANIMACIONES AL DESPLAZARSE */
+const carrito = new Map();
 
-if ("IntersectionObserver" in window) {
+const listaCarrito = document.getElementById("listaCarrito");
+
+const contadorCarrito = document.getElementById("contadorCarrito");
+
+const contadorNav = document.getElementById("contadorNav");
+
+const estadoCarrito = document.getElementById("estadoCarrito");
+
+function actualizarCarrito(mensaje = "", foco = null) {
+
+    listaCarrito.replaceChildren();
+
+    let total = 0;
+
+    carrito.forEach(cantidad => {
+        total += cantidad;
+    });
+
+    contadorCarrito.textContent = total;
+
+    contadorNav.textContent = total;
+
+    document.getElementById("confirmarCarrito").disabled =
+        carrito.size === 0;
+
+    document.getElementById("vaciarCarrito").disabled =
+        carrito.size === 0;
+
+    if (carrito.size === 0) {
+
+        const texto = document.createElement("p");
+
+        texto.className = "small mt-4";
+
+        texto.textContent =
+            "Tu selección todavía está vacía.";
+
+        listaCarrito.append(texto);
+
+    } else {
+
+        carrito.forEach((cantidad, clave) => {
+
+            const platillo = todosPlatillos.get(clave);
+
+            const fila = document.createElement("div");
+
+            fila.className = "carrito-item";
+
+            fila.innerHTML = `
+
+                <span>${platillo.nombre}</span>
+
+                <div class="control-cantidad">
+
+                    <button type="button"
+                            data-accion="restar"
+                            data-clave="${clave}"
+                            aria-label="Quitar una unidad de ${platillo.nombre}">
+                        −
+                    </button>
+
+                    <span>${cantidad}</span>
+
+                    <button type="button"
+                            data-accion="sumar"
+                            data-clave="${clave}"
+                            aria-label="Agregar una unidad de ${platillo.nombre}">
+                        +
+                    </button>
+
+                </div>
+
+            `;
+
+            listaCarrito.append(fila);
+
+        });
+
+    }
+
+    if (mensaje) {
+        estadoCarrito.textContent =
+            `${mensaje}. Total: ${total} platillos.`;
+    }
+
+    if (foco) {
+
+        const boton = listaCarrito.querySelector(
+            `[data-clave="${foco.clave}"][data-accion="${foco.accion}"]`
+        );
+
+        if (boton) {
+            boton.focus();
+        } else {
+            document.querySelector(
+                `[data-platillo="${foco.clave}"]`
+            )?.focus();
+        }
+
+    }
+
+}
+
+contenidoMenu.addEventListener("click", evento => {
+
+    const boton = evento.target.closest(".agregar");
+
+    if (!boton) return;
+
+    const clave = boton.dataset.platillo;
+
+    if (!todosPlatillos.has(clave)) return;
+
+    const cantidad = carrito.get(clave) || 0;
+
+    if (cantidad >= 99) {
+
+        estadoCarrito.textContent =
+            "Límite de demostración alcanzado.";
+
+        return;
+
+    }
+
+    carrito.set(clave, cantidad + 1);
+
+    actualizarCarrito(
+        `${todosPlatillos.get(clave).nombre} agregado`
+    );
+
+    const textoOriginal = boton.innerHTML;
+
+    boton.textContent = "Agregado ✓";
+
+    boton.disabled = true;
+
+    setTimeout(() => {
+
+        boton.innerHTML = textoOriginal;
+
+        boton.disabled = false;
+
+    }, 600);
+
+});
+
+listaCarrito.addEventListener("click", evento => {
+
+    const boton = evento.target.closest("[data-accion]");
+
+    if (!boton) return;
+
+    const clave = boton.dataset.clave;
+
+    const accion = boton.dataset.accion;
+
+    const cantidad = carrito.get(clave) || 0;
+
+    if (accion === "sumar" && cantidad < 99) {
+
+        carrito.set(clave, cantidad + 1);
+
+    }
+
+    if (accion === "restar") {
+
+        if (cantidad <= 1) {
+
+            carrito.delete(clave);
+
+        } else {
+
+            carrito.set(clave, cantidad - 1);
+
+        }
+
+    }
+
+    actualizarCarrito(
+        "Selección actualizada",
+        { clave, accion }
+    );
+
+});
+
+document.getElementById("vaciarCarrito")
+    .addEventListener("click", () => {
+
+        carrito.clear();
+
+        actualizarCarrito("Selección vaciada");
+
+        document.getElementById("tab-entradas").focus();
+
+    });
+
+document.getElementById("confirmarCarrito")
+    .addEventListener("click", () => {
+
+        if (carrito.size === 0) return;
+
+        const resumen = document.getElementById("resumenPedido");
+
+        resumen.replaceChildren();
+
+        let total = 0;
+
+        carrito.forEach((cantidad, clave) => {
+
+            const elemento = document.createElement("li");
+
+            elemento.textContent =
+                `${cantidad} × ${todosPlatillos.get(clave).nombre}`;
+
+            resumen.append(elemento);
+
+            total += cantidad;
+
+        });
+
+        document.getElementById("mensajePedido").textContent =
+            `Tu selección contiene ${total} platillo(s).`;
+
+        bootstrap.Modal.getOrCreateInstance(
+            document.getElementById("modalPedido")
+        ).show();
+
+    });
+
+actualizarCarrito();
+
+/* ========================================
+   5. SUCURSALES Y MAPAS
+======================================== */
+
+const sucursales = [
+
+    {
+        nombre: "Cancún",
+        estado: "Quintana Roo",
+        zona: "Zona Hotelera",
+        busqueda: "Porfirios Restaurante Cancun Zona Hotelera Mexico"
+    },
+
+    {
+        nombre: "Playa del Carmen",
+        estado: "Quintana Roo",
+        zona: "Quinta Avenida",
+        busqueda: "Porfirios Restaurante Playa del Carmen Mexico"
+    },
+
+    {
+        nombre: "Polanco",
+        estado: "Ciudad de México",
+        zona: "Zona de Polanco",
+        busqueda: "Porfirios Restaurante Polanco Ciudad de Mexico"
+    }
+
+];
+
+const listaSucursales = document.getElementById("listaSucursales");
+
+sucursales.forEach(sucursal => {
+
+    const consulta = encodeURIComponent(sucursal.busqueda);
+
+    listaSucursales.insertAdjacentHTML("beforeend", `
+
+        <div class="col-md-4">
+
+            <article class="sucursal">
+
+                <span class="subtitulo">
+                    ${sucursal.estado}
+                </span>
+
+                <h3>${sucursal.nombre}</h3>
+
+                <p>
+
+                    <i class="bi bi-geo-alt me-2"
+                       aria-hidden="true"></i>
+
+                    ${sucursal.zona}
+
+                </p>
+
+                <p>
+
+                    <i class="bi bi-clock me-2"
+                       aria-hidden="true"></i>
+
+                    Consultar horario actualizado
+
+                </p>
+
+                <p>
+
+                    <i class="bi bi-telephone me-2"
+                       aria-hidden="true"></i>
+
+                    Consultar teléfono del establecimiento
+
+                </p>
+
+                <iframe class="mapa"
+                        title="Mapa de Porfirio's ${sucursal.nombre}"
+                        src="https://maps.google.com/maps?q=${consulta}&output=embed"
+                        width="600"
+                        height="230"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                </iframe>
+
+                <a class="btn-bronce"
+                   href="https://www.google.com/maps/search/?api=1&query=${consulta}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Ver ubicación y contacto
+
+                </a>
+
+            </article>
+
+        </div>
+
+    `);
+
+});
+
+/* ========================================
+   6. FORMULARIO Y VALIDACIÓN
+======================================== */
+
+const formulario = document.getElementById("formReserva");
+
+const campoFecha = document.getElementById("fecha");
+
+const campoHora = document.getElementById("hora");
+
+function actualizarFechaMinima() {
+
+    const hoy = new Date();
+
+    campoFecha.min =
+        hoy.getFullYear() + "-" +
+        String(hoy.getMonth() + 1).padStart(2, "0") + "-" +
+        String(hoy.getDate()).padStart(2, "0");
+
+}
+
+function validarHora() {
+
+    campoHora.setCustomValidity("");
+
+    if (!campoFecha.value || !campoHora.value) return;
+
+    const fechaElegida = new Date(
+        `${campoFecha.value}T${campoHora.value}`
+    );
+
+    if (fechaElegida <= new Date()) {
+
+        campoHora.setCustomValidity(
+            "Selecciona una fecha y hora futura."
+        );
+
+    }
+
+}
+
+actualizarFechaMinima();
+
+campoFecha.addEventListener("change", validarHora);
+
+campoHora.addEventListener("change", validarHora);
+
+formulario.addEventListener("submit", evento => {
+
+    evento.preventDefault();
+
+    actualizarFechaMinima();
+
+    validarHora();
+
+    formulario.classList.add("was-validated");
+
+    formulario.querySelectorAll(
+        "input, select, textarea"
+    ).forEach(campo => {
+
+        campo.setAttribute(
+            "aria-invalid",
+            String(!campo.validity.valid)
+        );
+
+    });
+
+    if (!formulario.checkValidity()) {
+
+        formulario.querySelector(":invalid")?.focus();
+
+        return;
+
+    }
+
+    const nombre =
+        document.getElementById("nombre").value.trim();
+
+    const sucursal =
+        document.getElementById("sucursal").value;
+
+    const personas =
+        document.getElementById("personas").value;
+
+    const fecha =
+        campoFecha.value;
+
+    const hora =
+        campoHora.value;
+
+    const fechaFormateada = new Date(
+        fecha + "T12:00:00"
+    ).toLocaleDateString("es-MX", {
+
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+
+    });
+
+    document.getElementById("mensajeReserva").textContent =
+
+        `Gracias, ${nombre}. Has simulado una reservación ` +
+        `para ${personas} en ${sucursal}, el ` +
+        `${fechaFormateada} a las ${hora}.`;
+
+    const modal = bootstrap.Modal.getOrCreateInstance(
+
+        document.getElementById("confirmacion")
+
+    );
+
+    modal.show();
+
+    formulario.reset();
+
+    formulario.classList.remove("was-validated");
+
+    campoHora.setCustomValidity("");
+
+    formulario.querySelectorAll("[aria-invalid]")
+        .forEach(campo => {
+
+            campo.removeAttribute("aria-invalid");
+
+        });
+
+});
+
+formulario.addEventListener("input", evento => {
+
+    if (
+        formulario.classList.contains("was-validated") &&
+        evento.target.validity
+    ) {
+
+        evento.target.setAttribute(
+            "aria-invalid",
+            String(!evento.target.validity.valid)
+        );
+
+    }
+
+});
+
+/* ========================================
+   7. CARRUSEL Y MOVIMIENTO REDUCIDO
+======================================== */
+
+const movimientoReducido = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+);
+
+const carrusel = bootstrap.Carousel.getOrCreateInstance(
+
+    document.getElementById("galeriaRestaurante"),
+
+    {
+        interval: 6000,
+        ride: false,
+        pause: "hover",
+        touch: true
+    }
+
+);
+
+const controlCarrusel =
+    document.getElementById("controlCarrusel");
+
+let carruselActivo = !movimientoReducido.matches;
+
+function ajustarCarrusel() {
+
+    if (carruselActivo) {
+
+        carrusel.cycle();
+
+        controlCarrusel.textContent = "Pausar galería";
+
+    } else {
+
+        carrusel.pause();
+
+        controlCarrusel.textContent = "Reproducir galería";
+
+    }
+
+}
+
+controlCarrusel.addEventListener("click", () => {
+
+    carruselActivo = !carruselActivo;
+
+    ajustarCarrusel();
+
+});
+
+movimientoReducido.addEventListener("change", evento => {
+
+    carruselActivo = !evento.matches;
+
+    ajustarCarrusel();
+
+});
+
+document.getElementById("galeriaRestaurante")
+    .addEventListener("focusin", () => {
+
+        carruselActivo = false;
+
+        ajustarCarrusel();
+
+    });
+
+ajustarCarrusel();
+
+/* ========================================
+   8. ANIMACIONES AL DESPLAZARSE
+======================================== */
+
+if (
+    "IntersectionObserver" in window &&
+    !movimientoReducido.matches
+) {
 
     document.body.classList.add("js-activo");
 
@@ -1832,107 +3121,120 @@ if ("IntersectionObserver" in window) {
 
     }, {
 
-        threshold: 0.08
+        threshold: 0.05
 
     });
 
-    document.querySelectorAll(".revelar").forEach(elemento => {
+    document.querySelectorAll(".revelar")
+        .forEach(elemento => {
 
-        observador.observe(elemento);
+            observador.observe(elemento);
 
-    });
+        });
 
 }
 
-/* FECHA MÍNIMA */
-
-const hoy = new Date();
-
-const fechaActual =
-    hoy.getFullYear() + "-" +
-    String(hoy.getMonth() + 1).padStart(2, "0") + "-" +
-    String(hoy.getDate()).padStart(2, "0");
-
-document.getElementById("fecha").min = fechaActual;
-
-/* FORMULARIO DEMOSTRATIVO */
-
-const formulario = document.getElementById("formReserva");
-
-formulario.addEventListener("submit", function(evento) {
-
-    evento.preventDefault();
-
-    const nombre = document.getElementById("nombre").value;
-
-    const sucursal = document.getElementById("sucursal").value;
-
-    const personas = document.getElementById("personas").value;
-
-    const fecha = document.getElementById("fecha").value;
-
-    const hora = document.getElementById("hora").value;
-
-    document.getElementById("mensajeReserva").textContent =
-
-        "Gracias, " + nombre +
-        ". Has simulado una reservación para " +
-        personas + " en " + sucursal +
-        ", el día " + fecha +
-        " a las " + hora + ".";
-
-    const modal = new bootstrap.Modal(
-        document.getElementById("confirmacion")
-    );
-
-    modal.show();
-
-    formulario.reset();
-
-});
-
-/* BOTÓN VOLVER ARRIBA */
+/* ========================================
+   9. BOTÓN VOLVER ARRIBA
+======================================== */
 
 const botonArriba = document.getElementById("volverArriba");
 
-window.addEventListener("scroll", function() {
+function actualizarBotonArriba() {
 
-    botonArriba.style.display =
-        window.scrollY > 400 ? "block" : "none";
+    botonArriba.hidden = window.scrollY <= 400;
 
-});
+}
 
-botonArriba.addEventListener("click", function() {
+window.addEventListener(
+
+    "scroll",
+
+    actualizarBotonArriba,
+
+    { passive: true }
+
+);
+
+botonArriba.addEventListener("click", () => {
 
     window.scrollTo({
 
         top: 0,
 
-        behavior: "smooth"
+        behavior: movimientoReducido.matches
+            ? "instant"
+            : "smooth"
 
     });
 
 });
 
-/* CERRAR MENÚ LATERAL */
+actualizarBotonArriba();
 
-document.querySelectorAll("#menuLateral a").forEach(enlace => {
+/* ========================================
+   10. CERRAR MENÚ LATERAL
+======================================== */
 
-    enlace.addEventListener("click", function() {
+document.querySelectorAll("#menuLateral a")
+    .forEach(enlace => {
 
-        const menuLateral = bootstrap.Offcanvas.getInstance(
-            document.getElementById("menuLateral")
-        );
+        enlace.addEventListener("click", () => {
 
-        if (menuLateral) {
+            const lateral = bootstrap.Offcanvas.getInstance(
 
-            menuLateral.hide();
+                document.getElementById("menuLateral")
 
-        }
+            );
+
+            if (lateral) {
+
+                lateral.hide();
+
+            }
+
+        });
 
     });
 
+/* ========================================
+   11. SCROLLSPY
+======================================== */
+
+const scrollSpy = bootstrap.ScrollSpy.getOrCreateInstance(
+
+    document.body,
+
+    {
+        target: "#navegacion",
+        rootMargin: "0px 0px -35%"
+    }
+
+);
+
+window.addEventListener("load", () => {
+
+    scrollSpy.refresh();
+
 });
+
+document.querySelectorAll('[data-bs-toggle="pill"]')
+    .forEach(boton => {
+
+        boton.addEventListener("shown.bs.tab", () => {
+
+            scrollSpy.refresh();
+
+        });
+
+    });
+
+/* ========================================
+   12. AÑO AUTOMÁTICO
+======================================== */
+
+document.getElementById("anio").textContent =
+    new Date().getFullYear();
 
 </script>
 
